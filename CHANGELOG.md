@@ -2,6 +2,9 @@
 
 ## SCAB 2.0.0
 
+- Original SCAB code released under the [MIT License](LICENSE). Third-party components retain their own terms.
+
+- Sustained-load generator respects both elapsed time and the rolling quota clock after clock corrections. Production limits are unchanged.
 - Bounded contract repair, scoped recovery memory, verification and operational controls.
 - Next.js console with request timelines, recovery cases, graph inspection and optional synthetic traces.
 - PostgreSQL migrations, isolated workshop, test launcher, and deployment checks.

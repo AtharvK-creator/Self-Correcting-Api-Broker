@@ -1,6 +1,6 @@
 # SCAB 2.0.0 • dependency and redistribution review
 
-This is a source release. It includes dependency declarations and lock metadata. It excludes installed libraries, Python wheels, container images, model weights, imported datasets and external API specifications. No project license was selected.
+This is a source release. It includes dependency declarations and lock metadata. It excludes installed libraries, Python wheels, container images, model weights, imported datasets and external API specifications. The [MIT License](../LICENSE) applies to original SCAB material owned by the author. Third-party copyright, license and attribution requirements remain in effect. Keep license notices with redistributed software.
 
 ## Tested installation
 

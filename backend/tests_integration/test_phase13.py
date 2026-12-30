@@ -57,6 +57,44 @@ async def send(client, api, body, number, corr):
     return result.json(), elapsed
 
 
+async def pace_burst(previous, *, monotonic=time.perf_counter, wall=time.time,
+                     sleep=asyncio.sleep):
+    """Space burst starts by two seconds on both the deadline and quota clocks."""
+    while True:
+        now = monotonic(), wall()
+        if previous is None:
+            return now
+        wait = max(previous[0] + 2 - now[0], previous[1] + 2 - now[1])
+        if wait <= 0:
+            return now
+        # A host clock correction can occur during sleep. Never send a catch-up burst.
+        await sleep(wait)
+
+
+async def test_burst_clock_discontinuity():
+    clocks = [10.0, 100.0]
+    sleeps = []
+
+    async def advance(delay):
+        sleeps.append(delay)
+        clocks[0] += delay
+        clocks[1] += delay
+        if len(sleeps) == 1:
+            clocks[1] -= 1.5
+
+    async def tick(previous):
+        return await pace_burst(previous, monotonic=lambda: clocks[0],
+                                wall=lambda: clocks[1], sleep=advance)
+
+    first = await tick(None)
+    assert first == (10, 100)
+    second = await tick(first)
+    assert second == (13.5, 102)
+    clocks[1] += 10
+    assert await tick(second) == (15.5, 114)
+    assert sleeps == [2, 1.5, 2]
+
+
 @pytest.mark.skipif(os.environ.get("SCAP_SOAK") != "1", reason="Explicit two-minute pilot workload")
 async def test_sustained(client, sessions, scopes, monkeypatch):
     api = await install(client, sessions, scopes[0])
@@ -86,8 +124,9 @@ async def test_sustained(client, sessions, scopes, monkeypatch):
         timings["recovered" if i % 2 else "normal"].append(ms)
 
     # Two simultaneous clients per burst, below default IP and scope limits.
+    previous = None
     for batch in range(61):
-        await asyncio.sleep(max(0, start + 2*batch - time.perf_counter()))
+        previous = await pace_burst(previous)
         await asyncio.gather(issue(2*batch), issue(2*batch+1))
     elapsed = time.perf_counter()-start
     stats = (await client.get("analytics/operations")).json()
