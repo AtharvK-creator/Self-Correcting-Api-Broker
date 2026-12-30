@@ -1,0 +1,112 @@
+{
+  "sha256": {
+    "test_public.jsonl": "12c5e1e93926f4089dfc8d0c60cea53b556057360562375510744858fc6f1161",
+    "tool_errors.jsonl": "9bbf9a8fca8cfa19df4470fa44d835b847eaddb1d1e9648708a8690f06eae34d",
+    "tau-bench-main.zip": "94d58500e85c5b5790b2afb2af41639977dd8b23f1a0699a78508d4b77216762",
+    "train.jsonl": "70c1f33b4fa215d71a72fa2b6b2f7be2575088197fc49283cf4799e80b798eed",
+    "dev.jsonl": "a5a2b49b28c66f01bdbac37966c00cca9c6a1027a6d4b5b3a8c1d1d359db27e3",
+    "openapi-directory-main.zip": "cbbef40c06a9692222b3d8e2cde88f7212a8afea736866601199b5b455d66c8e",
+    "reserved.jsonl": "ffbf558e363f4af41acab906cf3efd40508d1877dc6bc60ba6691b0a143aa5c9",
+    "development.jsonl": "730333cf7f601aa1d5854e321503bf725dca5f70e4a3b52c34859cdd12733acb"
+  },
+  "sources": {
+    "tool_public": {
+      "original": 1200,
+      "accepted": 0,
+      "rejected": 1200,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "Agent goals and tool faults lack original broker request and independent replay oracle",
+      "details": {
+        "domains": {
+          "crud": 324,
+          "retrieval": 324,
+          "files": 282,
+          "scheduling": 270
+        },
+        "fault_count": {
+          "0": 207,
+          "1": 795,
+          "2": 198
+        },
+        "distinct_ids": 1200
+      }
+    },
+    "tool_errors": {
+      "original": 40,
+      "accepted": 0,
+      "rejected": 40,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "Episode prompts and metadata lack wire, pinned contract and local receipt verifier",
+      "details": {
+        "domains": {
+          "invoicing": 10,
+          "email": 10,
+          "calendar": 10,
+          "inventory": 10
+        },
+        "faults": {
+          "schema_drift": 9,
+          "timeout_committed": 7,
+          "partial_success": 6,
+          "permanent_failure": 7,
+          "one_time_500": 7,
+          "rate_limit": 4
+        },
+        "distinct_ids": 40
+      }
+    },
+    "tau_airline": {
+      "original": 50,
+      "accepted": 0,
+      "rejected": 50,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "Multi-action agent workflow without original failed HTTP request or broker-level oracle",
+      "details": {}
+    },
+    "tau_retail": {
+      "original": 115,
+      "accepted": 0,
+      "rejected": 115,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "Multi-action agent workflow without original failed HTTP request or broker-level oracle",
+      "details": {}
+    },
+    "reserved_family": {
+      "original": 150,
+      "accepted": 0,
+      "rejected": 150,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "Contract references without failed command, permitted edit or ledger evidence",
+      "details": {}
+    },
+    "reserved_version": {
+      "original": 443,
+      "accepted": 0,
+      "rejected": 443,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "Contract references without failed command, permitted edit or ledger evidence",
+      "details": {}
+    },
+    "prior_final": {
+      "original": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "quarantined": 0,
+      "independent": 0,
+      "reason": "No additional independently frozen final command corpus located",
+      "details": {}
+    }
+  },
+  "archive_license": "MIT License",
+  "outside_final": {
+    "previously_quarantined_contracts": 616,
+    "tau_legacy_views": 165,
+    "tau_archive_train_dev": 520
+  }
+}

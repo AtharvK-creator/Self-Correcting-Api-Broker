@@ -1,0 +1,35 @@
+{
+  "broker_failures": null,
+  "technical_interruptions": 0,
+  "exclusion_counts": {
+    "tool_public": {
+      "n": 1200,
+      "reason": "Agent goals and tool faults lack original broker request and independent replay oracle"
+    },
+    "tool_errors": {
+      "n": 40,
+      "reason": "Episode prompts and metadata lack wire, pinned contract and local receipt verifier"
+    },
+    "tau_airline": {
+      "n": 50,
+      "reason": "Multi-action agent workflow without original failed HTTP request or broker-level oracle"
+    },
+    "tau_retail": {
+      "n": 115,
+      "reason": "Multi-action agent workflow without original failed HTTP request or broker-level oracle"
+    },
+    "reserved_family": {
+      "n": 150,
+      "reason": "Contract references without failed command, permitted edit or ledger evidence"
+    },
+    "reserved_version": {
+      "n": 443,
+      "reason": "Contract references without failed command, permitted edit or ledger evidence"
+    },
+    "prior_final": {
+      "n": 0,
+      "reason": "No additional independently frozen final command corpus located"
+    }
+  },
+  "warning": "Eligibility exclusions are not failed broker executions."
+}

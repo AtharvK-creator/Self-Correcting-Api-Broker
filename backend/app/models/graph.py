@@ -2,7 +2,7 @@
 SQLAlchemy ORM models — contextual graph nodes and edges.
 
 Corresponds to FEAT-007 (graph node model) and FEAT-008 (graph edge model).
-Node types follow TAD §4.
+Node types follow TAD §4, expanded in SCAP 2.0 with FAILURE_PATTERN.
 
 Uses sa.JSON (not JSONB) for cross-dialect compatibility;
 the migration uses JSONB for PostgreSQL specifically.
@@ -11,16 +11,17 @@ the migration uses JSONB for PostgreSQL specifically.
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint, func
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import BigInteger, DateTime, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint, func
+from sqlalchemy import Uuid as UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Valid node types (TAD §4)
+# Valid node types (TAD §4 + SCAP 2.0)
 # ──────────────────────────────────────────────────────────────────────────────
 NODE_TYPES = {
+    "APPLICATION",
     "API",
     "SERVICE",
     "ENDPOINT",
@@ -30,19 +31,28 @@ NODE_TYPES = {
     "ERROR_TYPE",
     "ERROR_SIGNATURE",
     "REQUEST_CONTEXT",
+    "FAILURE_PATTERN",  # SCAP 2.0: normalized reusable pattern
     "RECOVERY_CASE",
     "CORRECTION",
     "OUTCOME",
     "MODEL_RUN",
 }
 
-# Valid edge types (TAD §4)
+# Valid edge types (TAD §4 + SCAP 2.0)
 EDGE_TYPES = {
+    "CONTAINS_API",
+    "MERGED_INTO",
+    "SPLIT_FROM",
     "HAS_ENDPOINT",
     "HAS_VERSION",
     "HAS_PARAMETER",
     "HAS_SCHEMA_FIELD",
     "PRODUCES_ERROR",
+    "AFFECTS",          # ENDPOINT -> FAILURE_PATTERN
+    "SIMILAR_TO",       # FAILURE_PATTERN -> FAILURE_PATTERN
+    "SAME_ROOT_CAUSE",  # FAILURE_PATTERN -> FAILURE_PATTERN
+    "RESOLVED_BY",      # FAILURE_PATTERN -> RECOVERY_CASE
+    "RECURRED_AS",      # RECOVERY_CASE -> FAILURE_PATTERN
     "SIMILAR_CONTEXT",
     "PROPOSED_CORRECTION",
     "CORRECTED_BY",
@@ -58,8 +68,14 @@ class GraphNode(Base):
     __tablename__ = "graph_nodes"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    application_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("applications.id", ondelete="CASCADE"), nullable=False, default=uuid.UUID(int=1), index=True
+    )
+    environment_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("environments.id", ondelete="CASCADE"), nullable=False, default=uuid.UUID(int=3), index=True
+    )
     node_type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
-    # Stable external identity (e.g., api_id, endpoint_id, failure_signature)
+    # Stable external identity (e.g., api_id, endpoint_id, failure_pattern_fingerprint)
     external_id: Mapped[str] = mapped_column(String(256), nullable=False, index=True)
     label: Mapped[str] = mapped_column(String(256), nullable=False)
     # Structured attributes — secrets must never be stored here
@@ -87,7 +103,10 @@ class GraphNode(Base):
     )
 
     __table_args__ = (
-        UniqueConstraint("node_type", "external_id", name="uq_graph_node_type_external_id"),
+        UniqueConstraint(
+            "application_id", "environment_id", "node_type", "external_id",
+            name="uq_graph_node_app_env_type_ext",
+        ),
     )
 
     def __repr__(self) -> str:
@@ -98,6 +117,12 @@ class GraphEdge(Base):
     __tablename__ = "graph_edges"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    application_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("applications.id", ondelete="CASCADE"), nullable=False, default=uuid.UUID(int=1), index=True
+    )
+    environment_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("environments.id", ondelete="CASCADE"), nullable=False, default=uuid.UUID(int=3), index=True
+    )
     source_node_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("graph_nodes.id", ondelete="CASCADE"), nullable=False, index=True
     )
@@ -106,6 +131,12 @@ class GraphEdge(Base):
     )
     edge_type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
     weight: Mapped[float] = mapped_column(Float, nullable=False, default=1.0, server_default="1.0")
+    evidence_count: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    confidence: Mapped[float] = mapped_column(Float, nullable=False, default=1.0, server_default="1.0")
+    verification_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="UNVERIFIED", server_default="UNVERIFIED", index=True
+    )
+    provenance: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     attributes: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -120,7 +151,8 @@ class GraphEdge(Base):
 
     __table_args__ = (
         UniqueConstraint(
-            "source_node_id", "target_node_id", "edge_type", name="uq_graph_edge_src_tgt_type"
+            "application_id", "environment_id", "source_node_id", "target_node_id", "edge_type",
+            name="uq_graph_edge_app_env_src_tgt_type",
         ),
     )
 
@@ -137,12 +169,18 @@ class EmbeddingRecord(Base):
     __tablename__ = "embedding_records"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    application_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("applications.id", ondelete="CASCADE"), nullable=False, index=True
+    )
     graph_node_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("graph_nodes.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    model_name: Mapped[str] = mapped_column(String(64), nullable=False)  # e.g. node2vec, graphsage
+    model_name: Mapped[str] = mapped_column(String(64), nullable=False)  # e.g. node2vec, text-embedding
     model_version: Mapped[str] = mapped_column(String(64), nullable=False)
     dimension: Mapped[int] = mapped_column(Integer, nullable=False)
+    source_revision: Mapped[int | None] = mapped_column(BigInteger)
+    generated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    space_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

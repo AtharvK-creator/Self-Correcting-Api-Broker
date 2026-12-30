@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export default function HomePage() {
   return (
     <main style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
@@ -5,7 +6,7 @@ export default function HomePage() {
         Self-Correcting API Broker
       </h1>
       <p style={{ color: "#94a3b8", marginBottom: "2rem" }}>
-        Reliability layer with contextual graph learning. Dashboard is being built.
+        Reliability layer with contextual graph learning. Choose a workspace view to begin.
       </p>
       <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
         {[
@@ -16,7 +17,7 @@ export default function HomePage() {
           { href: "/graph", label: "Graph Explorer" },
           { href: "/evaluation", label: "Evaluation" },
         ].map(({ href, label }) => (
-          <a
+          <Link
             key={href}
             href={href}
             style={{
@@ -30,7 +31,7 @@ export default function HomePage() {
             }}
           >
             {label}
-          </a>
+          </Link>
         ))}
       </div>
     </main>

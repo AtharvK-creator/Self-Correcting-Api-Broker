@@ -1,0 +1,80 @@
+{
+  "calibration": {
+    "grouped_diagnostic": "unseen training buckets use pooled Beta(1,1)",
+    "method": "Beta(1,1) by provenance/action/confidence decile, pooled training prior if unseen",
+    "production": false,
+    "score_only": true,
+    "table": {
+      "DETERMINISTIC/contract_transform/9": {
+        "n": 180,
+        "probability": 0.9945054945054945,
+        "wins": 180
+      },
+      "DETERMINISTIC/parameter_rename/9": {
+        "n": 36,
+        "probability": 0.9736842105263158,
+        "wins": 36
+      },
+      "DETERMINISTIC/retry_after/7": {
+        "n": 36,
+        "probability": 0.9736842105263158,
+        "wins": 36
+      }
+    },
+    "target": "verified recovery conditional on an eligible second dispatch",
+    "unseen_policy": "no deployment extrapolation"
+  },
+  "candidate_filter": "existing policy only",
+  "comparison": "e21a0d36995ba7596f040cd1f2428e9fe2c1cb86e598e9b8338ed1882c88525f",
+  "dataset": "d3358b506a340a6bfddbdf7489f182a20917b967ce6ec8f146c58e3b40721c03",
+  "freeze": "5a5bb7d5ef88eb7f3c46ddc7a1079435640ed05138e1aa638a94531ae3d21138",
+  "graph_artifacts": {
+    "eligible.tsv": "43890cce6905f67b8ebb3d6145aa6e06340418cc43650ce4268a60167f940aa1",
+    "evidence.tsv": "960146a648e0986288c16058735e242e8d6f95b420f32e29b8dd389a88914124",
+    "node2vec-v1-ids.json": "1323e4c91876cbef38362b632e6bcf4ee94bb4a366a12acff6c080c70d287a4b",
+    "node2vec-v1.json": "b7b2dedb7e225d0ea5df609e9da3de9db36e901a937ec1f5c9b06d38c3dc135c",
+    "node2vec-v1.npy": "d670b6f865f2efd18137082781b17ba4faaadf912c578df570d0e3859ec70e66",
+    "positive.jsonl": "355fd5773007715a75274e205482e92b1384564a588d83a7ed01feaa06036723"
+  },
+  "implementation": "fefc2c5a2489e4b14590f572e36ac33e1336cac4",
+  "learning": false,
+  "production": false,
+  "reference_arm": "B5",
+  "schema": "scap.calibration.v2",
+  "settings": {
+    "attempts": 2,
+    "confidence": 0.65,
+    "fusion": {
+      "candidate": 0.25,
+      "confidence": 0.65,
+      "corroboration": 0.15,
+      "cosine": 0.2,
+      "exact": 0.25,
+      "rank": 0.6,
+      "structural": 0.55,
+      "support": 0.5
+    },
+    "graph_threshold": 0.8,
+    "learning": false,
+    "minimum": 2,
+    "mock": "disabled",
+    "public_symbols": [
+      "matte",
+      "satin"
+    ],
+    "risk": {
+      "default": 0.05,
+      "rename": 0,
+      "retry": 0
+    },
+    "skip_redundant_mock": true,
+    "weights": {
+      "failure_match": 0.15,
+      "graph_similarity": 0.3,
+      "historical_success": 0.25,
+      "provenance_quality": 0.1,
+      "schema_compatibility": 0.2
+    }
+  },
+  "strategy": "B0"
+}

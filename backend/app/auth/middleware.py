@@ -15,10 +15,14 @@ from __future__ import annotations
 
 import time
 from collections import defaultdict, deque
-from typing import Callable
+import uuid
 
 import structlog
-from fastapi import Request, Response, status
+from fastapi import HTTPException, Request, status
+from app.registry.safe_spec import MAX_BYTES
+from app.config import get_settings
+from starlette.datastructures import MutableHeaders
+from starlette.types import ASGIApp, Receive, Scope, Send
 from fastapi.responses import JSONResponse
 
 logger = structlog.get_logger(__name__)
@@ -65,6 +69,10 @@ class RateLimiter:
         """
         now = time.monotonic()
         window_start = now - self._window
+        if client_ip not in self._buckets and len(self._buckets) >= 10000:
+            self._buckets = defaultdict(deque, {ip: q for ip, q in self._buckets.items() if q and q[-1] >= window_start})
+            if len(self._buckets) >= 10000:
+                return False, 0
         bucket = self._buckets[client_ip]
 
         # Evict expired timestamps
@@ -92,46 +100,84 @@ def is_public_path(path: str) -> bool:
     return False
 
 
-async def auth_middleware(request: Request, call_next: Callable) -> Response:
-    """
-    FastAPI middleware: JWT validation + rate limiting.
+class CorrelationMiddleware:
+    """Pass response frames directly, including preflight and early rejections."""
 
-    Public paths bypass JWT validation.
-    All paths are rate-limited by client IP.
-    """
-    client_ip = request.client.host if request.client else "unknown"
-    path = request.url.path
+    def __init__(self, app: ASGIApp):
+        self.app = app
 
-    # Rate limiting
-    allowed, remaining = _rate_limiter.is_allowed(client_ip)
-    if not allowed:
-        logger.warning("rate_limit_exceeded", client_ip=client_ip, path=path)
-        return JSONResponse(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            content={"detail": "Rate limit exceeded. Please retry after 60 seconds."},
-            headers={
-                "Retry-After": "60",
-                "X-RateLimit-Limit": str(_RATE_LIMIT_REQUESTS),
-                "X-RateLimit-Remaining": "0",
-            },
-        )
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        request = Request(scope)
+        correlation = request.headers.get("X-Correlation-ID") or str(uuid.uuid4())
+        request.state.correlation_id = correlation
 
-    # Public paths skip JWT
-    if is_public_path(path):
-        response = await call_next(request)
-        response.headers["X-RateLimit-Remaining"] = str(remaining)
-        return response
+        async def respond(message):
+            if message["type"] == "http.response.start":
+                MutableHeaders(scope=message)["X-Correlation-ID"] = correlation
+            await send(message)
 
-    # JWT validation for protected routes
-    # We rely on FastAPI's Depends(get_current_user) on individual endpoints
-    # for per-endpoint auth. This middleware adds defence-in-depth by
-    # checking that an Authorization header is at least present.
-    auth_header = request.headers.get("Authorization", "")
-    if not auth_header.startswith("Bearer "):
-        # Allow the request through — endpoint Depends() will handle rejection.
-        # We don't block here because some endpoints are still opt-in authenticated.
-        pass
+        await self.app(scope, receive, respond)
 
-    response = await call_next(request)
-    response.headers["X-RateLimit-Remaining"] = str(remaining)
-    return response
+
+class AuthMiddleware:
+    """Enforce rate limits and bearer presence without buffering response streams."""
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] != "http" or scope["method"] == "OPTIONS":
+            return await self.app(scope, receive, send)
+        request = Request(scope)
+        client_ip = request.client.host if request.client else "unknown"
+        path = scope["path"]
+        allowed, remaining = _rate_limiter.is_allowed(client_ip)
+        if not allowed:
+            logger.warning("rate_limit_exceeded", client_ip=client_ip, path=path)
+            response = JSONResponse(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                content={"detail": "Rate limit exceeded. Please retry after 60 seconds."},
+                headers={"Retry-After": "60", "X-RateLimit-Limit": str(_RATE_LIMIT_REQUESTS),
+                         "X-RateLimit-Remaining": "0"},
+            )
+            return await response(scope, receive, send)
+
+        public = is_public_path(path)
+        if not public:
+            values = request.headers.getlist("authorization")
+            if len(values) != 1 or not values[0].lower().startswith("bearer "):
+                response = JSONResponse(status_code=401, content={"detail": "Authentication required"},
+                                        headers={"WWW-Authenticate": "Bearer"})
+                return await response(scope, receive, send)
+
+        async def respond(message):
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["X-RateLimit-Remaining"] = str(remaining)
+                if not public:
+                    headers["Cache-Control"] = "private, no-store"
+                elif path.startswith("/api/v1/auth/"):
+                    headers["Cache-Control"] = "no-store"
+            await send(message)
+
+        if scope["method"] in ("POST", "PUT", "PATCH", "DELETE"):
+            # Bound the multipart envelope before Starlette spools the upload,
+            # including requests that arrive without a Content-Length.
+            remaining_bytes = (MAX_BYTES + 65536 if path.startswith("/api/v1/integrations/import/")
+                               else get_settings().request_max_bytes)
+            length = request.headers.get("content-length", "")
+            if length and (not length.isdigit() or len(length) > 12 or int(length) > remaining_bytes):
+                return await JSONResponse({"detail": "Request too large"}, status_code=413)(scope, receive, respond)
+
+            async def limited_receive():
+                nonlocal remaining_bytes
+                message = await receive()
+                remaining_bytes -= len(message.get("body", b""))
+                if remaining_bytes < 0:
+                    raise HTTPException(413, "Request too large")
+                return message
+
+            return await self.app(scope, limited_receive, respond)
+        await self.app(scope, receive, respond)

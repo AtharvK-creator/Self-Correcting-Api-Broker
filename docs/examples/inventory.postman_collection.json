@@ -1,0 +1,14 @@
+{
+  "info": {
+    "name": "Inventory demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "https://inventory.example.org"}],
+  "item": [{
+    "name": "Stock",
+    "item": [{
+      "name": "Find stock",
+      "request": {"method": "GET", "url": "{{baseUrl}}/products/:id?region=demo"}
+    }]
+  }]
+}

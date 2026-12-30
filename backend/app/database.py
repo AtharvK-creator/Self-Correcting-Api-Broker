@@ -40,6 +40,7 @@ def _get_engine() -> AsyncEngine:
     kwargs: dict = {
         "echo": settings.app_env == "development",
         "pool_pre_ping": True,
+        "hide_parameters": True,
     }
     # SQLite (used in tests) doesn't support pool_size / max_overflow
     if not settings.database_url.startswith("sqlite"):

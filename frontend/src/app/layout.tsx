@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Session from "./session";
 
 export const metadata: Metadata = {
   title: "API Broker — Self-Correcting API Broker",
@@ -13,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><Session>{children}</Session></body>
     </html>
   );
 }

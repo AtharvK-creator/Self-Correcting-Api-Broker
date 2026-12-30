@@ -1,0 +1,1579 @@
+[
+  {
+    "scenario": "tally",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/tally",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": "14"
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/tally",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "f39f54ebbf458b4c23649d7dabe3a206123b21b44a73092ec07710b97a96a6fa"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "normalize_field_type",
+        "changes": [
+          {
+            "field": "picks",
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 126.54,
+    "committed": 1,
+    "verified": true,
+    "duplicate_correlation_status": 409
+  },
+  {
+    "scenario": "station",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/station",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work-zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 400,
+          "body": {
+            "code": "invalid selector"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/station",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "81007ca8bfeb226ff09c82dff86363a621b97bec8d61d01fc6084ef893cc9426"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "parameter_rename",
+        "changes": [
+          {
+            "field": "work-zone",
+            "location": "query",
+            "rename_to": "work_zone"
+          }
+        ],
+        "score": 0.42500000000000004,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 72.52,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "switch",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/switch",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": {
+              "active": "false"
+            }
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/switch",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": {
+              "active": false
+            }
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "bdc5538638e17e6c574400bb6ae3f71d6d208de17df6c23d973cf5f0ce0631a2"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "boolean",
+            "path": [
+              "draft",
+              "active"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 73.71,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "sequence",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/sequence",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": [
+              {
+                "picks": "14"
+              },
+              {
+                "picks": 15
+              }
+            ]
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/sequence",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": [
+              {
+                "picks": 14
+              },
+              {
+                "picks": 15
+              }
+            ]
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "db439849486b5f0b48e5f842d8770447a5de1ea5ee7aab848de857a9b29438bf"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "integer",
+            "path": [
+              "draft",
+              "[]",
+              "picks"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 129.09,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "bundle",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/bundle",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": [
+              {
+                "strokes": 14
+              },
+              {
+                "picks": 15
+              }
+            ]
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/bundle",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": [
+              {
+                "picks": 14
+              },
+              {
+                "picks": 15
+              }
+            ]
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "0eb0c82a38e302dc8ce0c407b04c9443b2d96cfd7248c000bbf2750e747385fa"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "declared_alias",
+            "path": [
+              "draft",
+              "[]",
+              "picks"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 71.19,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "wrap",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/wrap",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "payload": {
+              "strokes": 14
+            }
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/wrap",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": {
+              "picks": 14
+            }
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "4f1b941f2aa247456f6ac6e557595a97e35ec0ba69eee985280c2884a3a39d92"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "move",
+            "path": [
+              "draft",
+              "picks"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 70.05,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "coat",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/coat",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "finish": "flat"
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/coat",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "finish": "matte"
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "b49cf1ae562dcf916c627efdaa85f2c5fbba5630e533b1bedc525997ba2c95ec"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "enum_alias",
+            "path": [
+              "finish"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 66.19,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "measure",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/measure",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "scale": 14,
+            "unit": "cm"
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/measure",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "scale": 140,
+            "unit": "mm"
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "5d7c57df32cc5f642c634b7aac51d8a7e3759a82e8c5aed75f5fe4b1fa99dee5"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "convert_unit",
+            "path": [
+              "scale"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 66.1,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "single",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/single",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "samples": 14
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/single",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "samples": [
+              14
+            ]
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "70730a5acc5ee6aa552a425c48491892e79bdae044313676ae00aa51bdbd3aee"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "singleton",
+            "path": [
+              "samples"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 65.68,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "legacy",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/legacy",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "strokes": 14
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/legacy",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "183ce5d65f03d2c952f5c09b7cce370c7ea2efcc6c916199c8e218c3c640e54a"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "declared_alias",
+            "path": [
+              "picks"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 65.8,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "conditional",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/conditional",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "strokes": 14,
+            "active": true
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/conditional",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "active": true,
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "843f2d1bc8ac51da8c804efed10f0029821da43f39f9525b902763fa38ae59e4"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "declared_alias",
+            "path": [
+              "picks"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 66.52,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "ambiguous",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/ambiguous",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "strokes": 14,
+            "ceiling": 15
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [],
+    "status": "recovery_failed",
+    "attempts": 1,
+    "ms": 40.51,
+    "committed": 0,
+    "verified": false
+  },
+  {
+    "scenario": "denied",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/denied",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 403,
+          "body": {
+            "code": "denied"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "AUTHORIZATION_FAILURE",
+    "candidates": [],
+    "status": "recovery_failed",
+    "attempts": 1,
+    "ms": 37.88,
+    "committed": 0,
+    "verified": false
+  },
+  {
+    "scenario": "capacity",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/capacity",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 900
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [],
+    "status": "recovery_failed",
+    "attempts": 1,
+    "ms": 40.43,
+    "committed": 0,
+    "verified": false
+  },
+  {
+    "scenario": "revision",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/revision",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": "14"
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/revision",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 409,
+          "body": {
+            "code": "revision changed"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "normalize_field_type",
+        "changes": [
+          {
+            "field": "picks",
+            "location": "body"
+          }
+        ],
+        "score": 0.37500000000000006,
+        "confidence": 0.9,
+        "passed": true,
+        "selected": true,
+        "history": false,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovery_failed",
+    "attempts": 2,
+    "ms": 72.47,
+    "committed": 0,
+    "verified": false
+  },
+  {
+    "scenario": "timeout",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/timeout",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": "timeout",
+          "body": {
+            "code": "unavailable"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/timeout",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "a872e0834f411bbbf997b7a4cb12fae2d9730b57f75ba7c5226fc80e7c0e9d44"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "TIMEOUT",
+    "candidates": [
+      {
+        "action": "retry_after",
+        "changes": [
+          {
+            "action": "wait_and_retry",
+            "retry_after_seconds": 1
+          }
+        ],
+        "score": 0.42,
+        "confidence": 0.7,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 1164.12,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "throttle",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/throttle",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 429,
+          "body": {
+            "code": "limited"
+          },
+          "headers": {
+            "Retry-After": "1"
+          }
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/throttle",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "a50f3df9cee30203b34db7cab357a150fa822c7527a291a93cf889dca55f727a"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "RATE_LIMIT",
+    "candidates": [
+      {
+        "action": "retry_after",
+        "changes": [
+          {
+            "action": "wait_and_retry",
+            "retry_after_seconds": 1
+          }
+        ],
+        "score": 0.42,
+        "confidence": 0.7,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 0
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 1199.11,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "queued",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/queued",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 202,
+          "body": {
+            "code": "pending"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": null,
+    "candidates": [],
+    "status": "accepted",
+    "attempts": 1,
+    "ms": 15.39,
+    "committed": 0,
+    "verified": false
+  },
+  {
+    "scenario": "tally",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/tally",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": "14"
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/tally",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "f39f54ebbf458b4c23649d7dabe3a206123b21b44a73092ec07710b97a96a6fa"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "normalize_field_type",
+        "changes": [
+          {
+            "field": "picks",
+            "location": "body"
+          }
+        ],
+        "score": 0.9299999999999999,
+        "confidence": 0.9500000000000001,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 1
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 57.8,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "wrap",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/wrap",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "payload": {
+              "strokes": 14
+            }
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/wrap",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "draft": {
+              "picks": 14
+            }
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "4f1b941f2aa247456f6ac6e557595a97e35ec0ba69eee985280c2884a3a39d92"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "contract_transform",
+        "changes": [
+          {
+            "op": "move",
+            "path": [
+              "draft",
+              "picks"
+            ],
+            "location": "body"
+          }
+        ],
+        "score": 0.9299999999999999,
+        "confidence": 0.9500000000000001,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 1
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 57.64,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "station",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/station",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work-zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 400,
+          "body": {
+            "code": "invalid selector"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/station",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "81007ca8bfeb226ff09c82dff86363a621b97bec8d61d01fc6084ef893cc9426"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "parameter_rename",
+        "changes": [
+          {
+            "field": "work-zone",
+            "location": "query",
+            "rename_to": "work_zone"
+          }
+        ],
+        "score": 0.98,
+        "confidence": 0.9500000000000001,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 1
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 56.7,
+    "committed": 1,
+    "verified": true
+  },
+  {
+    "scenario": "tally",
+    "source": "Synthetic service / live ASGI broker",
+    "trace": [
+      {
+        "request": {
+          "path": "/weaving/tally",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": "14"
+          }
+        },
+        "response": {
+          "status": 422,
+          "body": {
+            "code": "validation error"
+          },
+          "headers": {}
+        }
+      },
+      {
+        "request": {
+          "path": "/weaving/tally",
+          "method": "PUT",
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "query": {
+            "work_zone": "bay-1"
+          },
+          "body": {
+            "picks": 14
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "code": "written",
+            "saved": true,
+            "effect": "f39f54ebbf458b4c23649d7dabe3a206123b21b44a73092ec07710b97a96a6fa"
+          },
+          "headers": {}
+        }
+      }
+    ],
+    "failure": "INVALID_PARAMETER",
+    "candidates": [
+      {
+        "action": "normalize_field_type",
+        "changes": [
+          {
+            "field": "picks",
+            "location": "body"
+          }
+        ],
+        "score": 0.915,
+        "confidence": 0.8,
+        "passed": true,
+        "selected": true,
+        "history": true,
+        "verified_successes": 2
+      }
+    ],
+    "status": "recovered",
+    "attempts": 2,
+    "ms": 57.07,
+    "committed": 1,
+    "verified": true
+  }
+]

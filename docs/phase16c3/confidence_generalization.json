@@ -1,0 +1,160 @@
+{
+  "B0": {
+    "n": 40,
+    "bins": [
+      {
+        "bin": 9,
+        "mean": 0.9736842105263157,
+        "observed": {
+          "k": 39,
+          "n": 40,
+          "value": 0.975,
+          "ci95": [
+            0.8711863103652635,
+            0.9955731684973186
+          ]
+        }
+      }
+    ],
+    "brier": 0.02437673130193906,
+    "ece": 0.0013157894736842701,
+    "risk_coverage": [
+      {
+        "minimum": 0.9736842105263158,
+        "risk": {
+          "k": 1,
+          "n": 40,
+          "value": 0.025,
+          "ci95": [
+            0.004426831502681578,
+            0.12881368963473658
+          ]
+        },
+        "coverage": {
+          "k": 40,
+          "n": 180,
+          "value": 0.2222222222222222,
+          "ci95": [
+            0.16765055931348752,
+            0.288402495087408
+          ]
+        }
+      }
+    ],
+    "dispatches": 40,
+    "unsupported": {},
+    "confidence": {
+      "success": {
+        "0.7": 39
+      },
+      "unsuccessful": {
+        "0.7": 1
+      }
+    }
+  },
+  "B1": {
+    "n": 0,
+    "bins": [],
+    "brier": null,
+    "ece": null,
+    "risk_coverage": [],
+    "dispatches": 0,
+    "unsupported": {},
+    "confidence": {
+      "success": {},
+      "unsuccessful": {}
+    }
+  },
+  "B2": {
+    "n": 0,
+    "bins": [],
+    "brier": null,
+    "ece": null,
+    "risk_coverage": [],
+    "dispatches": 0,
+    "unsupported": {},
+    "confidence": {
+      "success": {},
+      "unsuccessful": {}
+    }
+  },
+  "B3": {
+    "n": 0,
+    "bins": [],
+    "brier": null,
+    "ece": null,
+    "risk_coverage": [],
+    "dispatches": 0,
+    "unsupported": {},
+    "confidence": {
+      "success": {},
+      "unsuccessful": {}
+    }
+  },
+  "B4": {
+    "n": 0,
+    "bins": [],
+    "brier": null,
+    "ece": null,
+    "risk_coverage": [],
+    "dispatches": 0,
+    "unsupported": {},
+    "confidence": {
+      "success": {},
+      "unsuccessful": {}
+    }
+  },
+  "B5": {
+    "n": 40,
+    "bins": [
+      {
+        "bin": 9,
+        "mean": 0.9736842105263157,
+        "observed": {
+          "k": 39,
+          "n": 40,
+          "value": 0.975,
+          "ci95": [
+            0.8711863103652635,
+            0.9955731684973186
+          ]
+        }
+      }
+    ],
+    "brier": 0.02437673130193906,
+    "ece": 0.0013157894736842701,
+    "risk_coverage": [
+      {
+        "minimum": 0.9736842105263158,
+        "risk": {
+          "k": 1,
+          "n": 40,
+          "value": 0.025,
+          "ci95": [
+            0.004426831502681578,
+            0.12881368963473658
+          ]
+        },
+        "coverage": {
+          "k": 40,
+          "n": 180,
+          "value": 0.2222222222222222,
+          "ci95": [
+            0.16765055931348752,
+            0.288402495087408
+          ]
+        }
+      }
+    ],
+    "dispatches": 40,
+    "unsupported": {},
+    "confidence": {
+      "success": {
+        "0.7": 39
+      },
+      "unsuccessful": {
+        "0.7": 1
+      }
+    }
+  }
+}

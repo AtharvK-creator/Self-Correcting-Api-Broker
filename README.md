@@ -1,205 +1,95 @@
-# Self-Correcting API Broker via Contextual Graph Learning
+# SCAB 2.0.0 · Self-Correcting API Broker
 
-## Final Engineering Specification
+**An independent software engineering and applied ML research project by [Atharv Kulkarni](https://github.com/AtharvK-creator).**
 
-This project is an AI/ML-powered backend reliability system that sits between an application and external APIs.
+A workshop submits `{"picks":"14"}`. The API rejects the quoted count. Can a broker safely turn it into an integer? And if the first request timed out after committing a write, should the broker send anything at all?
 
-Its purpose is not to blindly retry failed requests. It detects a recoverable API failure, builds a contextual representation of the situation, searches previously learned recovery knowledge, proposes and ranks safe corrections, and executes at most one corrected upstream attempt in the MVP.
+SCAB uses the registered API contract, scoped recovery history and explicit safety checks to decide whether one more call is justified. **Two upstream calls maximum, including the original.** An uncertain write can stay pending for reconciliation.
 
-The system improves over time through **Recovery Memory**: successful novel solutions discovered through the LLM fallback are stored with their complete situation, provenance, validation evidence and outcome. Later, similar failures can be resolved deterministically without invoking the LLM.
+[Run the workshop](#run-the-workshop) · [Architecture](docs/architecture/) · [Research evidence](docs/SCAB_RESEARCH_SUMMARY.md) · [Documentation](docs/README.md) · [Release notes](CHANGELOG.md)
 
-## Core principle
+![Synthetic broker trace showing the rejected string and accepted integer](docs/screenshots/05_type.png)
 
-> **Deterministic first. LLM only when evidence is insufficient. Every executed correction is safety-gated. Successful novel LLM recoveries become validated recovery memory, not automatically trusted rules.**
+*Recorded local execution. The workshop returned HTTP 422, accepted the corrected PUT with HTTP 201 and recorded a single effect. The dashboard and traces show synthetic traffic.*
 
-## Final recovery flow
+## Follow a decision
 
-```mermaid
-flowchart TD
-    A[API Request] --> B[Normalize + Policy Check]
-    B --> C[External API]
+1. **Identify the failure.** FastAPI authenticates the caller, resolves the registered operation and records the initial HTTP or transport outcome.
+2. **Generate a candidate.** Supported transformations include typed JSON fields, declared aliases, nested envelopes, arrays, enum mappings and explicit units. A retry may be appropriate for a transient failure.
+3. **Check permission and evidence.** A proposal must pass scope, schema, safety and policy checks. Replay risk, quotas and the remaining deadline can prevent execution. [Competing values](docs/screenshots/08_ambiguous.png) can lead to abstention.
+4. **Verify the effect.** An eligible command gets at most one additional dispatch. Only verified success strengthens positive recovery memory. Remote services still need destination-specific idempotency and reconciliation.
 
-    C -->|Success| S[Return Success]
-    C -->|Failure| D[Failure Classifier]
+![System architecture showing the broker and recovery decision path](docs/architecture/01_system.png)
 
-    D --> E[Context Builder]
-    E --> F[Contextual Graph]
-    F --> G[Graph Retrieval / Embedding]
+| Layer | Implementation |
+|---|---|
+| API and execution | [FastAPI routes](backend/app/api/v1/), Pydantic, HTTPX, [resilience controls](backend/app/broker/resilience.py) |
+| Decisions | [Recovery orchestrator](backend/app/recovery/orchestrator.py), deterministic templates, confidence and policy gates, optional provider adapters |
+| Persistence | PostgreSQL, SQLAlchemy, Alembic, [scoped memory](backend/app/memory/), pgvector |
+| Graph research | NetworkX, Node2Vec and [isolated strategy experiments](backend/app/evaluation/accelerated/) |
+| Operator console | Next.js, React, TypeScript and Cytoscape |
 
-    G --> H[Deterministic Recovery Engine]
-    H --> I{Sufficient Evidence?}
+[Dashboard](docs/screenshots/01_overview.png) · [Decision timeline](docs/screenshots/04_decision.png) · [Graph evidence](docs/screenshots/27_network.png) · [Recovery memory](docs/screenshots/14_memory.png)
 
-    I -->|Yes| J[Candidate Pool]
-    I -->|No| K[Optional LLM Fallback]
+## Research results
 
-    K --> L[LLM Candidate Generation]
-    L --> M[Candidate Provenance]
-    M --> J
+The [accelerated development study](docs/SCAB_ACCELERATED_COMPLETION_REPORT.md) compared six strategies on 500 synthetic scenarios across 20 API families. Each strategy saw the same 300 repair cases, 40 retry cases and 160 negative cases, for 3,000 broker executions.
 
-    J --> N[Candidate Ranking]
-    N --> O[Policy Tier]
+| Strategy | Verified recoveries / 340 recoverable | Verified / attempted corrections |
+|---|---:|---:|
+| B0 · Deterministic | 260 (76.47%) | 260/280 |
+| B1 · Exact memory | 20 | 20/20 |
+| B2 · Structural retrieval | 40 | 40/40 |
+| B3 · Node2Vec retrieval | 40 | 40/40 |
+| B4 · Hybrid retrieval | 40 | 40/40 |
+| B5 · Experimental fusion | **300 (88.24%)** | **300/320 (93.75%)** |
 
-    O -->|AUTO_ELIGIBLE| P[Safety Validation]
-    O -->|APPROVAL_REQUIRED| Q[Human Approval]
-    O -->|NEVER_AUTOMATIC| R[Reject + Audit]
+B5 gained 20 recoveries through verified exact memory and 20 through authorized cross-operation transfer. It abstained correctly on 160/160 negative cases. Retrieval-only strategies had narrower eligibility. The experiment cannot isolate a causal benefit from Node2Vec. B5 remains experimental.
 
-    Q -->|Approved| P
-    Q -->|Denied| R
+**Generalization is unresolved.** B0 and B5 each recovered 252/252 in fresh synthetic calibration and 39/180 in a separate independent synthetic validation study. Those inventories differ. The [final eligibility audit](docs/PHASE_16D_FINAL_REPORT.md) screened 1,998 source units and found zero independently verifiable broker trials. Blind performance is unavailable. No real-world accuracy or production guarantee is claimed.
 
-    P --> T{Safety Passed?}
-    T -->|No| U{More Ranked Candidates?}
-    U -->|Yes| N
-    U -->|No| V[Final Failure + Audit]
+## Run the workshop
 
-    T -->|Yes| W[Corrected Upstream Attempt]
-    W --> C
+Use a clean checkout on a trusted machine. The tested backend environment uses Ubuntu 24.04 or WSL, Python 3.12 with venv, PostgreSQL 16 command-line tools and the matching pgvector extension. Use an unprivileged account and Node.js 22 with npm. The frontend can run in Windows while the backend runs in WSL with loopback forwarding. The two shells need the same checkout. Keep ports 39811 and 39812 free.
 
-    C -->|Corrected Success| X[Recovered Success]
-    C -->|Corrected Failure| Y[Terminal MVP Failure]
-
-    X --> Z[Recovery Memory + Graph Update]
-    Y --> Z
-    R --> Z
-    V --> Z
-    S --> Z
+```bash
+git clone https://github.com/AtharvK-creator/Self-Correcting-Api-Broker.git
+cd Self-Correcting-Api-Broker
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.production.txt
+python -m pip check
+export PATH=/usr/lib/postgresql/16/bin:$PATH
+cd backend
+bash ../demo/run.sh
 ```
 
-## MVP retry invariant
+Wait for **Ready**. The launcher provisions a new temporary PostgreSQL cluster, imports a synthetic OpenAPI contract and seeds 22 commands. It generates credentials, disables model providers and simulates the upstream. No .env, raw dataset, existing database or paid API is needed.
 
-The MVP permits **maximum total upstream executions = 2**:
+In a second terminal from the repository root run
 
-- Attempt 1: original request
-- Attempt 2: one approved corrected request
-
-A rejected candidate does not consume an upstream execution. The system may inspect the next ranked candidate. Once the corrected attempt has executed and failed, the MVP returns a terminal failure rather than recursively attempting more corrections.
-
-## Recovery Memory
-
-A learned correction is stored as a complete case, not merely a rule:
-
-```text
-API + endpoint + version
-+ request/failure context
-+ graph neighborhood
-+ candidate
-+ source/provenance
-+ validation result
-+ execution outcome
-+ model/version if applicable
-+ success/failure history
+```bash
+npm ci --prefix frontend --no-audit --no-fund
+node demo/web.cjs
 ```
 
-A single successful LLM recovery is **validated knowledge**, but not automatically a high-confidence permanent rule. Repeated successful reuse can increase confidence.
+Open [the dashboard](http://127.0.0.1:39812/dashboard). Sign in as `operator` using the temporary password in the first printed workshop directory's `login` file. Keep it private. The [API readiness endpoint](http://127.0.0.1:39811/health/ready) checks the disposable database.
 
-## AI/ML roles
+Try the [five-minute walkthrough](demo/README.md). The console uses a separate build under out/. Demo traces are synthetic recordings. To stop, interrupt the frontend with Ctrl+C and create an empty `STOP` file inside the first printed workshop directory. Wait for the temporary database to stop. Never serve this demonstration publicly.
 
-### Graph learning
-Graph embeddings are the core contextual retrieval mechanism.
+## Tests and reproduction
 
-MVP baseline:
-- Node2Vec-style embeddings.
+From the root in a separate Linux shell, activate the Python environment and use the same PostgreSQL PATH. The check script creates its own temporary cluster and runs deployment checks, migrations, backend tests and sustained load.
 
-Research extension:
-- GraphSAGE.
-
-The project should compare both rather than claiming GNN superiority in advance.
-
-### LLM
-Gemini/Groq is a **fallback candidate generator** only.
-
-The LLM is invoked automatically when:
-- the API/failure is valid and understood,
-- deterministic retrieval/candidates exist or the context is sufficient,
-- but no candidate meets the configured confidence/evidence threshold.
-
-The LLM cannot bypass:
-- candidate ranking,
-- policy tier,
-- deterministic safety validation,
-- execution limits.
-
-### CNN
-CNN is **not part of the core architecture**. It would only be introduced if an experiment later proves that convolution over a meaningful structured representation of request/response/error sequences adds value. Do not add CNN for technology-count purposes.
-
-## Final stack direction
-
-- Frontend: Next.js + TypeScript
-- Backend: Python + FastAPI
-- Database: PostgreSQL
-- Vector storage: pgvector
-- Graph representation: relational graph tables; NetworkX for analysis/in-process graph operations
-- Embedding baseline: Node2Vec
-- GNN research extension: GraphSAGE
-- HTTP: HTTPX
-- Validation: Pydantic + deterministic policy engine
-- AI providers: Gemini/Groq through a provider abstraction
-- Local development: Docker Compose
-- Optional Redis only if profiling/background work justifies it
-
-## Explicitly deferred
-
-Do not build these in the MVP:
-- Python/TypeScript SDK
-- CLI
-- VS Code extension
-- Kubernetes
-- service mesh
-- Kafka
-- dedicated graph database
-- multi-agent architecture
-- CNN
-- unrestricted autonomous code generation
-
-Productization comes only after recovery accuracy and evaluation are established.
-
-## What success means
-
-A successful project demonstration must show:
-
-```text
-real request
-→ real API failure
-→ contextual diagnosis
-→ deterministic recovery attempt
-OR
-→ insufficient evidence
-→ LLM escalation
-→ candidate validation
-→ safe corrected attempt
-→ real outcome
-→ recovery memory
-→ graph update
-→ future deterministic reuse
+```bash
+source .venv/bin/activate
+export PATH=/usr/lib/postgresql/16/bin:$PATH
+bash demo/check.sh
+npm run build --prefix frontend
 ```
 
-The research claim is not that self-correction itself is new. The intended contribution is the **contextual graph-learning + recovery-memory + confidence-gated LLM fallback + deterministic safety architecture**, evaluated against meaningful baselines.
+The optional archive-backed test skips when /fixtures/archive.zip is absent. The repository includes aggregate measurements, tests and research code. Reproducing every historical experiment requires original data rights and private frozen indexes. Historical reports describe their own checkpoints. See [dependency notes](docs/DEPENDENCIES.md) and [research limits](docs/phase16d/known_limitations.md).
 
-## Antigravity operating model
+For a separate development configuration, review [.env.example](.env.example), use fresh secrets and independent databases, and keep external models disabled unless deliberately configured. See [security](SECURITY.md), [operations](docs/PRODUCTION.md) and [contributing](CONTRIBUTING.md). The established SCAP identifiers remain in configuration and data formats.
 
-Use `MASTER_PROMPT.md` once at the beginning of the implementation session.
-
-The intended workflow is **not**:
-
-```text
-Plan → external review → regenerate plan → external review → repeat
-```
-
-Instead:
-
-```text
-Locked specification
-        ↓
-Antigravity internal planning
-        ↓
-Implementation
-        ↓
-Tests + security + architecture verification
-        ↓
-Progress report
-        ↓
-Next ticket
-```
-
-`docs/CHANGE_CONTROL.md` defines when Antigravity is allowed to decide autonomously and when it must stop for human review.
-
-Routine implementation decisions should never become approval requests. Human review is reserved for genuine architectural changes, security violations, research-definition changes, material ambiguity, or external blockers.
+**License** — No project license has been selected. Contact the author about reuse. Dependencies retain their own terms.

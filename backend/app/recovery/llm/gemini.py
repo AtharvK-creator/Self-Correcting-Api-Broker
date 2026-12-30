@@ -53,7 +53,11 @@ class GeminiProvider(BaseLLMProvider):
         if self._client is None:
             try:
                 from google import genai
-                self._client = genai.Client(api_key=self._settings.gemini_api_key)
+                from google.genai import types
+                self._client = genai.Client(
+                    api_key=self._settings.gemini_api_key,
+                    http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1)),
+                )
             except ImportError:
                 raise RuntimeError(
                     "google-genai package not installed. "
@@ -65,7 +69,7 @@ class GeminiProvider(BaseLLMProvider):
         return "gemini"
 
     def get_model_version(self) -> str:
-        return "gemini-2.0-flash-exp"
+        return "gemini-3.5-flash"
 
     async def generate_candidates(
         self,
@@ -120,7 +124,7 @@ class GeminiProvider(BaseLLMProvider):
             logger.error(
                 "llm_gemini_error",
                 correlation_id=str(correlation_id),
-                error=str(exc),
+                error=type(exc).__name__,
                 latency_ms=round(latency_ms, 1),
             )
             return LLMInvocationResult(
@@ -129,7 +133,7 @@ class GeminiProvider(BaseLLMProvider):
                 completion_tokens=0,
                 latency_ms=latency_ms,
                 was_successful=False,
-                error=str(exc),
+                error=type(exc).__name__,
                 model_provider=self.get_provider_name(),
                 model_version=self.get_model_version(),
             )
@@ -163,10 +167,16 @@ async def _call_gemini(
 
 def _parse_candidates(text: str, provider: str, model: str) -> list[LLMCandidate]:
     """Parse JSON response into validated LLMCandidate list."""
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.split("\n", 1)[-1]
+        if cleaned.endswith("```"):
+            cleaned = cleaned.rsplit("```", 1)[0]
+    cleaned = cleaned.strip()
     try:
-        data = json.loads(text)
+        data = json.loads(cleaned)
     except json.JSONDecodeError:
-        logger.warning("llm_parse_error", text_preview=text[:200])
+        logger.warning("llm_parse_error")
         return []
 
     raw_candidates = data.get("candidates", [])

@@ -1,0 +1,49 @@
+{
+  "supported": [],
+  "unsupported": [],
+  "inconclusive": {
+    "H1": {
+      "question": "Paired B5 minus B0 recovery",
+      "pairs": 0,
+      "estimate": null,
+      "p": null,
+      "ci95": null
+    },
+    "H2": {
+      "question": "Verified memory increment",
+      "pairs": 0,
+      "estimate": null,
+      "p": null,
+      "ci95": null
+    },
+    "H3": {
+      "question": "Sibling transfer increment",
+      "pairs": 0,
+      "estimate": null,
+      "p": null,
+      "ci95": null
+    },
+    "H4": {
+      "question": "B3 versus B2 retrieval",
+      "pairs": 0,
+      "estimate": null,
+      "p": null,
+      "ci95": null
+    },
+    "H5": {
+      "question": "Joint recovery, precision and abstention",
+      "pairs": 0,
+      "estimate": null,
+      "p": null,
+      "ci95": null
+    },
+    "H6": {
+      "question": "Latency and resource delta",
+      "pairs": 0,
+      "estimate": null,
+      "p": null,
+      "ci95": null
+    }
+  },
+  "reason": "No eligible pairs or clusters. No test, bootstrap or fit performed."
+}

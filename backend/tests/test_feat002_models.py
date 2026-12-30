@@ -163,7 +163,7 @@ def test_evaluation_run_creation():
 def test_node_types_are_defined():
     from app.models.graph import NODE_TYPES
     expected = {
-        "API", "SERVICE", "ENDPOINT", "VERSION", "PARAMETER",
+        "APPLICATION", "FAILURE_PATTERN", "API", "SERVICE", "ENDPOINT", "VERSION", "PARAMETER",
         "SCHEMA_FIELD", "ERROR_TYPE", "ERROR_SIGNATURE",
         "REQUEST_CONTEXT", "RECOVERY_CASE", "CORRECTION", "OUTCOME", "MODEL_RUN",
     }
@@ -173,6 +173,7 @@ def test_node_types_are_defined():
 def test_edge_types_are_defined():
     from app.models.graph import EDGE_TYPES
     expected = {
+        "MERGED_INTO", "SPLIT_FROM", "CONTAINS_API", "AFFECTS", "SIMILAR_TO", "SAME_ROOT_CAUSE", "RESOLVED_BY", "RECURRED_AS",
         "HAS_ENDPOINT", "HAS_VERSION", "HAS_PARAMETER", "HAS_SCHEMA_FIELD",
         "PRODUCES_ERROR", "SIMILAR_CONTEXT", "PROPOSED_CORRECTION",
         "CORRECTED_BY", "SUCCEEDED_WITH", "FAILED_WITH",

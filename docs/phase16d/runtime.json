@@ -1,0 +1,18 @@
+{
+  "versions": {
+    "fastapi": "0.141.1",
+    "asyncpg": "0.31.0",
+    "numpy": "1.26.4",
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1",
+    "sqlalchemy": "2.0.52",
+    "pytest": "9.1.1"
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "app_env": "testing",
+  "mock": false,
+  "provider_calls": false,
+  "seed": 42,
+  "concurrency": 10
+}

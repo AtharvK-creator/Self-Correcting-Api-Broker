@@ -15,6 +15,7 @@ from typing import Any
 
 import structlog
 from sqlalchemy import select
+from app.failures.patterns import DEFAULT_SCOPE
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.recovery import (
@@ -87,7 +88,8 @@ class PolicyEngine:
     3. Default: APPROVAL_REQUIRED (fail safe).
     """
 
-    def __init__(self, db: AsyncSession):
+    def __init__(self, db: AsyncSession, scope=None):
+        self.scope = scope or DEFAULT_SCOPE
         self.db = db
 
     async def classify_action(self, action_type: str) -> PolicyDecision:
@@ -114,7 +116,7 @@ class PolicyEngine:
 
         # 2. Look up database policy
         result = await self.db.execute(
-            select(Policy).where(
+            select(Policy).filter_by(**self.scope).where(
                 Policy.action_type == action_type,
                 Policy.is_active == True,
             )

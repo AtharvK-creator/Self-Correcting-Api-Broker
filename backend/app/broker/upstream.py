@@ -14,6 +14,7 @@ NFR-001: Successful requests bypass recovery pipeline.
 
 from __future__ import annotations
 
+import asyncio
 import ipaddress
 import socket
 import time
@@ -78,7 +79,13 @@ class UpstreamResponse:
         self.correlation_id = correlation_id
 
 
-def _validate_host_ssrf(url: str, registered_host: str | None = None) -> None:
+def _origin(url: str):
+    from urllib.parse import urlsplit
+    parsed = urlsplit(url)
+    return parsed.scheme, parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80)
+
+
+def _validate_host_ssrf(url: str, registered_host: str | None = None) -> str:
     """
     Validate that the target URL is not a private/loopback/SSRF-risky address.
 
@@ -88,10 +95,15 @@ def _validate_host_ssrf(url: str, registered_host: str | None = None) -> None:
     Raises SSRFError on any violation.
     """
     settings = get_settings()
-    parsed = urlparse(url)
-    hostname = parsed.hostname
-    if not hostname:
-        raise SSRFError(f"Cannot determine hostname from URL: {url!r}")
+    try:
+        parsed = urlparse(url)
+        target = httpx.URL(url)
+        hostname = parsed.hostname
+        if (parsed.scheme not in ("http", "https") or not hostname or hostname != target.host
+                or parsed.username is not None or chr(92) in url or parsed.port == 0):
+            raise SSRFError("Invalid destination")
+    except (httpx.InvalidURL, ValueError):
+        raise SSRFError("Invalid destination") from None
 
     # Rule 1: If a registered host is known, enforce exact match
     if registered_host and hostname.lower() != registered_host.lower():
@@ -116,12 +128,17 @@ def _validate_host_ssrf(url: str, registered_host: str | None = None) -> None:
         try:
             ip = ipaddress.ip_address(ip_str)
         except ValueError:
-            continue
+            raise SSRFError("Invalid DNS response") from None
+        if not ip.is_global or ip.is_multicast or getattr(ip, "ipv4_mapped", None):
+            raise SSRFError("Hostname resolves to private/reserved address")
         for blocked in _BLOCKED_IP_RANGES:
             if ip in blocked:
                 raise SSRFError(
                     f"Hostname {hostname!r} resolves to private/reserved address {ip_str}"
                 )
+    if not resolved_ips:
+        raise SSRFError("No addresses for host")
+    return min(resolved_ips, key=lambda addr: (":" in addr, addr))
 
 
 async def execute_upstream(
@@ -133,7 +150,6 @@ async def execute_upstream(
     body: dict[str, Any] | None = None,
     correlation_id: uuid.UUID,
     registered_host: str | None = None,
-    skip_ssrf_check: bool = False,
 ) -> UpstreamResponse:
     """
     Execute an HTTP request to the upstream API.
@@ -142,8 +158,7 @@ async def execute_upstream(
     - TLS verification is always enabled (SECURITY_ACCESS §6).
     - SSRF validation is performed before any network call.
     - Redirects are limited and redirect destinations are re-validated.
-    - Secrets must be stripped from headers before calling this function
-      (normalization is caller's responsibility).
+    - Wire values are private to this call. Production requires verified HTTPS.
 
     Returns an UpstreamResponse.
     Raises SSRFError if the destination fails SSRF validation.
@@ -151,18 +166,19 @@ async def execute_upstream(
     """
     settings = get_settings()
 
-    if not skip_ssrf_check:
-        _validate_host_ssrf(url, registered_host=registered_host)
-
-    request_headers = {
-        "X-Correlation-ID": str(correlation_id),
-        **headers,
-    }
+    if settings.app_env == "production" and (urlparse(url).scheme != "https" or not settings.upstream_verify_tls):
+        raise SSRFError("Production requires verified HTTPS")
+    reserved = {"host", "content-length", "transfer-encoding", "connection", "proxy-authorization",
+                "x-correlation-id", "accept-encoding"}
+    request_headers = {k: v for k, v in headers.items() if k.lower() not in reserved}
+    request_headers["X-Correlation-ID"] = str(correlation_id)
+    request_headers["Accept-Encoding"] = "identity"
 
     start_ms = time.monotonic()
 
     try:
-        async with httpx.AsyncClient(
+        async with asyncio.timeout(settings.upstream_timeout_seconds), httpx.AsyncClient(
+            trust_env=False,
             verify=settings.upstream_verify_tls,
             timeout=settings.upstream_timeout_seconds,
             follow_redirects=False,  # we handle redirects manually for SSRF re-validation
@@ -180,11 +196,10 @@ async def execute_upstream(
             )
     except SSRFError:
         raise
-    except httpx.TimeoutException as exc:
+    except (TimeoutError, httpx.TimeoutException) as exc:
         latency_ms = (time.monotonic() - start_ms) * 1000
         logger.warning(
             "upstream_timeout",
-            url=url,
             correlation_id=str(correlation_id),
             latency_ms=round(latency_ms, 1),
         )
@@ -193,11 +208,10 @@ async def execute_upstream(
         latency_ms = (time.monotonic() - start_ms) * 1000
         logger.warning(
             "upstream_connection_error",
-            url=url,
             correlation_id=str(correlation_id),
-            error=str(exc),
+            error=type(exc).__name__,
         )
-        raise UpstreamExecutionError(f"Upstream connection error: {exc}", original=exc) from exc
+        raise UpstreamExecutionError("Upstream connection error", original=exc) from exc
 
     latency_ms = (time.monotonic() - start_ms) * 1000
 
@@ -206,11 +220,10 @@ async def execute_upstream(
     except Exception:
         body_json = response.text
 
-    is_success = response.status_code < 400
+    is_success = 200 <= response.status_code < 300
 
     logger.info(
         "upstream_response",
-        url=url,
         status=response.status_code,
         latency_ms=round(latency_ms, 1),
         is_success=is_success,
@@ -249,19 +262,27 @@ async def _execute_with_redirect_policy(
     remaining_redirects = max_redirects
 
     while True:
-        response = await client.request(
-            method=method,
-            url=current_url,
-            headers=headers,
-            params=params,
-            json=json,
-        )
+        # Connect only to the validated address. Keep HTTP authority and TLS verification name.
+        address = await asyncio.to_thread(_validate_host_ssrf, current_url, registered_host)
+        target = httpx.URL(current_url)
+        if get_settings().app_env == "production" and (target.scheme != "https" or target.port not in (443, None)):
+            raise SSRFError("Production requires HTTPS on port 443")
+        bound_headers = {**headers, "Host": target.netloc.decode("ascii")}
+        async with client.stream(method, target.copy_with(host=address), headers=bound_headers,
+                                 params=params, json=json, extensions={"sni_hostname": target.host}) as stream:
+            if stream.headers.get("content-encoding", "identity").lower() != "identity":
+                raise UpstreamExecutionError("Unsupported upstream encoding")
+            data = bytearray()
+            async for chunk in stream.aiter_bytes():
+                if len(data) + len(chunk) > get_settings().upstream_max_bytes:
+                    raise UpstreamExecutionError("Upstream response too large")
+                data.extend(chunk)
+            response = httpx.Response(stream.status_code, headers=stream.headers, content=bytes(data))
         if response.status_code not in (301, 302, 303, 307, 308):
             return response
         if remaining_redirects <= 0:
             logger.warning(
                 "upstream_max_redirects_exceeded",
-                url=current_url,
                 correlation_id=str(correlation_id),
             )
             return response
@@ -270,9 +291,13 @@ async def _execute_with_redirect_policy(
         if not redirect_url:
             return response
 
-        # SSRF re-validate the redirect target
-        _validate_host_ssrf(redirect_url, registered_host=registered_host)
+        if method not in ("GET", "HEAD"):
+            return response
+        from urllib.parse import urljoin
+        redirect_url = urljoin(current_url, redirect_url)
 
+        if _origin(current_url) != _origin(redirect_url):
+            raise SSRFError("Cross-origin redirects are not permitted")
         current_url = redirect_url
         remaining_redirects -= 1
 

@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
+from app.auth.scope import scope_of
 from app.models.events import RequestEvent, FailureEvent
 from app.models.recovery import RecoveryAttempt, CorrectionCandidate
 
@@ -23,7 +24,7 @@ logger = structlog.get_logger(__name__)
 
 @router.get("/requests/{request_id}", summary="Get request event")
 async def get_request(request_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
-    event = await db.get(RequestEvent, request_id)
+    event = await db.scalar(select(RequestEvent).filter_by(**scope_of(db), id=request_id))
     if not event:
         raise HTTPException(status_code=404, detail="Request event not found")
     return {
@@ -41,7 +42,7 @@ async def get_request(request_id: uuid.UUID, db: AsyncSession = Depends(get_db))
 
 @router.get("/recovery/{recovery_id}", summary="Get recovery attempt")
 async def get_recovery(recovery_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
-    attempt = await db.get(RecoveryAttempt, recovery_id)
+    attempt = await db.scalar(select(RecoveryAttempt).filter_by(**scope_of(db), id=recovery_id))
     if not attempt:
         raise HTTPException(status_code=404, detail="Recovery attempt not found")
     return {
@@ -58,12 +59,12 @@ async def get_recovery(recovery_id: uuid.UUID, db: AsyncSession = Depends(get_db
 
 @router.get("/recovery/{recovery_id}/candidates", summary="List candidates for a recovery")
 async def get_recovery_candidates(recovery_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
-    attempt = await db.get(RecoveryAttempt, recovery_id)
+    attempt = await db.scalar(select(RecoveryAttempt).filter_by(**scope_of(db), id=recovery_id))
     if not attempt:
         raise HTTPException(status_code=404, detail="Recovery attempt not found")
 
     result = await db.execute(
-        select(CorrectionCandidate).where(
+        select(CorrectionCandidate).filter_by(**scope_of(db)).where(
             CorrectionCandidate.correlation_id == attempt.correlation_id
         ).order_by(CorrectionCandidate.rank_score.desc())
     )

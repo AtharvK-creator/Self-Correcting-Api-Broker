@@ -8,20 +8,20 @@ Architecture invariants preserved:
 - Maximum 2 upstream executions enforced in recovery state machine
 """
 
-import uuid
 from contextlib import asynccontextmanager
 
 import structlog
-from fastapi import FastAPI, Request
+from fastapi import APIRouter, Depends, FastAPI, Request
+from app.auth.scope import bind_scope
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
 from app.observability.logging import configure_logging
-from app.auth.middleware import auth_middleware
+from app.auth.middleware import AuthMiddleware, CorrelationMiddleware
 
 # Import routers (registered as they are implemented)
-from app.api.v1 import auth, health, registry, broker, recovery, memory, graph, analytics, evaluation, approvals, audit
+from app.api.v1 import integrations, patterns, auth, health, registry, broker, recovery, memory, graph, analytics, evaluation, approvals, audit, operations
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -45,34 +45,36 @@ app = FastAPI(
         "Reliability layer that recovers external API failures using "
         "contextual graph learning and bounded, auditable recovery."
     ),
-    version="0.1.0",
+    version="2.0.0",
     lifespan=lifespan,
     # Disable /docs in production as an extra precaution
+    openapi_url="/openapi.json" if settings.app_env != "production" else None,
     docs_url="/docs" if settings.app_env != "production" else None,
     redoc_url="/redoc" if settings.app_env != "production" else None,
 )
 
 # ── Rate limiting + auth middleware ──────────────────────────────────────────
-app.middleware("http")(auth_middleware)
+app.add_middleware(AuthMiddleware)
 
 # ── CORS ─────────────────────────────────────────────────────────────────────
+origins = set(settings.cors_origins_list)
+if settings.app_env != "production":
+    origins |= {
+        "http://localhost:3000", "http://localhost:3005",
+        "http://127.0.0.1:3000", "http://127.0.0.1:3005",
+    }
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
+    allow_origins=list(origins),
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
 # ── Correlation ID middleware ─────────────────────────────────────────────────
-@app.middleware("http")
-async def add_correlation_id(request: Request, call_next):
-    correlation_id = request.headers.get("X-Correlation-ID") or str(uuid.uuid4())
-    request.state.correlation_id = correlation_id
-    response = await call_next(request)
-    response.headers["X-Correlation-ID"] = correlation_id
-    return response
+app.add_middleware(CorrelationMiddleware)
 
 
 # ── Global exception handler ──────────────────────────────────────────────────
@@ -81,8 +83,7 @@ async def global_exception_handler(request: Request, exc: Exception):
     logger.error(
         "unhandled_exception",
         path=request.url.path,
-        error=str(exc),
-        exc_info=True,
+        error=type(exc).__name__,
     )
     # Never expose raw stack traces to clients
     return JSONResponse(
@@ -92,14 +93,20 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 # ── Routers ───────────────────────────────────────────────────────────────────
+protected = APIRouter(dependencies=[Depends(bind_scope)])
+protected.include_router(patterns.router, prefix="/api/v1", tags=["Failure Patterns"])
 app.include_router(health.router, tags=["Health"])
 app.include_router(auth.router, prefix="/api/v1", tags=["Auth"])
-app.include_router(registry.router, prefix="/api/v1", tags=["Registry"])
-app.include_router(broker.router, prefix="/api/v1", tags=["Broker"])
-app.include_router(recovery.router, prefix="/api/v1", tags=["Recovery"])
-app.include_router(memory.router, prefix="/api/v1", tags=["Recovery Memory"])
-app.include_router(graph.router, prefix="/api/v1", tags=["Graph"])
-app.include_router(analytics.router, prefix="/api/v1", tags=["Analytics"])
-app.include_router(evaluation.router, prefix="/api/v1", tags=["Evaluation"])
-app.include_router(approvals.router, prefix="/api/v1", tags=["Approvals"])
-app.include_router(audit.router, prefix="/api/v1", tags=["Audit"])
+protected.include_router(integrations.router, prefix="/api/v1", tags=["Integrations"])
+protected.include_router(registry.router, prefix="/api/v1", tags=["Registry"])
+protected.include_router(broker.router, prefix="/api/v1", tags=["Broker"])
+protected.include_router(recovery.router, prefix="/api/v1", tags=["Recovery"])
+protected.include_router(memory.router, prefix="/api/v1", tags=["Recovery Memory"])
+protected.include_router(graph.router, prefix="/api/v1", tags=["Graph"])
+protected.include_router(analytics.router, prefix="/api/v1", tags=["Analytics"])
+protected.include_router(evaluation.router, prefix="/api/v1", tags=["Evaluation"])
+protected.include_router(approvals.router, prefix="/api/v1", tags=["Approvals"])
+protected.include_router(audit.router, prefix="/api/v1", tags=["Audit"])
+
+protected.include_router(operations.router, prefix="/api/v1", tags=["Operations"])
+app.include_router(protected)

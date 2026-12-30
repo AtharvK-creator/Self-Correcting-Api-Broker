@@ -1,0 +1,14 @@
+FROM python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1
+COPY requirements.production.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip \
+    --mount=type=cache,target=/wheels \
+    xargs -r -P 4 -n 5 sh -ec 'for i in 1 2 3; do pip download --only-binary=:all: --no-deps --timeout 30 --retries 4 --disable-pip-version-check -d /wheels "$@" && exit 0; done; exit 1' download < requirements.production.txt && \
+    pip install --no-index --find-links=/wheels -r requirements.production.txt && pip check
+COPY alembic.ini ./
+COPY alembic ./alembic
+COPY app ./app
+COPY scripts ./scripts
+USER 10001:10001
+CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8000","--no-access-log","--proxy-headers","--forwarded-allow-ips","*"]

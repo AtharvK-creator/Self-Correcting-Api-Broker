@@ -60,7 +60,20 @@ def client(db_session):
     async def override_get_db():
         yield db_session
 
+    import uuid
+    from app.auth.jwt import create_access_token
+    from app.failures.patterns import DEFAULT_SCOPE
+    from app.models.application import Application, Environment
+    from app.models.users import User
+
+    user = User(id=uuid.uuid4(), username="test", email="test@example.org", role="ADMIN",
+                hashed_password="unused", default_application_id=DEFAULT_SCOPE["application_id"],
+                default_environment_id=DEFAULT_SCOPE["environment_id"])
+    db_session.add_all([Application(id=user.default_application_id, slug="test", name="test"),
+                        Environment(id=user.default_environment_id, application_id=user.default_application_id,
+                                    name="production"), user])
     app.dependency_overrides[get_db] = override_get_db
     with TestClient(app, raise_server_exceptions=False) as c:
+        c.headers['Authorization'] = 'Bearer ' + create_access_token({'sub': str(user.id)})
         yield c
     app.dependency_overrides.clear()

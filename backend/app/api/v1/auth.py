@@ -24,7 +24,8 @@ from app.auth.jwt import (
     verify_password,
 )
 from app.database import get_db
-from app.models.users import User
+from app.models.users import User, UserScope
+from app.models.application import Application, Environment
 
 router = APIRouter(prefix="/auth")
 logger = structlog.get_logger(__name__)
@@ -46,6 +47,8 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def password_strength(cls, v: str) -> str:
+        if len(v.encode()) > 72:
+            raise ValueError("bcrypt passwords must fit in 72 UTF-8 bytes")
         if len(v) < 12:
             raise ValueError("password must be at least 12 characters")
         return v
@@ -53,7 +56,7 @@ class RegisterRequest(BaseModel):
     @field_validator("role")
     @classmethod
     def role_valid(cls, v: str) -> str:
-        allowed = {"DEVELOPER", "ADMIN", "REVIEWER", "READ_ONLY"}
+        allowed = {"DEVELOPER", "READ_ONLY"}
         if v.upper() not in allowed:
             raise ValueError(f"role must be one of {allowed}")
         return v.upper()
@@ -65,6 +68,8 @@ class UserResponse(BaseModel):
     email: str
     role: str
     is_active: bool
+    default_application_id: uuid.UUID | None
+    default_environment_id: uuid.UUID | None
 
     model_config = {"from_attributes": True}
 
@@ -76,6 +81,9 @@ class UserResponse(BaseModel):
     summary="Register a new user",
 )
 async def register(payload: RegisterRequest, db: AsyncSession = Depends(get_db)):
+    from app.config import get_settings
+    if get_settings().app_env == "production":
+        raise HTTPException(403, "Account provisioning requires an administrator")
     # Check duplicate username
     existing = await db.execute(select(User).where(User.username == payload.username))
     if existing.scalar_one_or_none():
@@ -129,3 +137,16 @@ async def login(
 @router.get("/me", response_model=UserResponse, summary="Get current user")
 async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
+
+
+@router.get("/scopes", summary="List only my assigned application environments")
+async def my_scopes(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    granted = select(UserScope.environment_id).where(UserScope.user_id == user.id)
+    default = ((Environment.application_id == user.default_application_id)
+               & (Environment.id == user.default_environment_id))
+    rows = await db.execute(select(Application.slug, Environment.name, Environment.application_id,
+                                   Environment.id).join_from(Environment, Application)
+                            .where(default | Environment.id.in_(granted))
+                            .order_by(default.desc(), Application.slug, Environment.name))
+    return [dict(application=slug, environment=name, application_id=aid, environment_id=eid,
+                 role=user.role) for slug, name, aid, eid in rows]

@@ -15,11 +15,13 @@ import re
 import uuid
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # Headers whose values must never be stored (SEC-003, SECURITY_ACCESS §11)
 _SECRET_HEADERS: frozenset[str] = frozenset(
     {
+        "idempotency-key",
+        "x-idempotency-key",
         "authorization",
         "proxy-authorization",
         "cookie",
@@ -39,23 +41,28 @@ _SECRET_PARAM_PATTERNS: list[re.Pattern] = [
 
 
 def _is_secret_param(name: str) -> bool:
-    return any(pat.search(name) for pat in _SECRET_PARAM_PATTERNS)
+    return bool(re.search(r"password|passwd|token|credential|secret|api[-_]?key|authorization|cookie|private[-_]?key|signature", name, re.I)) or any(
+        pat.search(name) for pat in _SECRET_PARAM_PATTERNS)
 
 
 def redact_headers(headers: dict[str, str]) -> dict[str, str]:
     """Return headers with secret values replaced by [REDACTED]."""
     return {
-        k: "[REDACTED]" if k.lower() in _SECRET_HEADERS else v
+        k: "[REDACTED]" if k.lower() in _SECRET_HEADERS or _is_secret_param(k) else v
         for k, v in headers.items()
     }
 
 
 def redact_params(params: dict[str, Any]) -> dict[str, Any]:
     """Return params with secret-like keys replaced by [REDACTED]."""
-    return {
-        k: "[REDACTED]" if _is_secret_param(k) else v
-        for k, v in params.items()
-    }
+    def clean(value):
+        if isinstance(value, dict):
+            return redact_params(value)
+        if isinstance(value, list):
+            return [clean(item) for item in value]
+        return value
+
+    return {k: "[REDACTED]" if _is_secret_param(k) else clean(v) for k, v in params.items()}
 
 
 def _schema_signature(params: dict[str, Any] | None) -> str:
@@ -75,8 +82,7 @@ class NormalizedRequest(BaseModel):
     Canonical request context produced by the normalizer.
 
     This is the internal representation used by all pipeline stages.
-    Secrets are redacted before this object is created and it is
-    safe to persist to graph/vector/audit storage.
+    Named secrets are masked. Persist only explicit structural projections.
     """
     correlation_id: uuid.UUID
     api_id: uuid.UUID
@@ -92,7 +98,7 @@ class NormalizedRequest(BaseModel):
     # Stable hash of parameter names+types for schema matching
     schema_signature: str
     # Idempotency metadata
-    idempotency_key: str | None = None
+    idempotency_key: str | None = Field(default=None, exclude=True, repr=False)
     is_idempotent: bool = False
     recovery_mode: str = "auto"  # auto | manual | disabled
 
@@ -118,7 +124,7 @@ def normalize_request(
     """
     clean_headers = redact_headers(headers)
     clean_params = redact_params(query_params)
-    clean_body = redact_params(body) if body else None
+    clean_body = redact_params(body) if body is not None else None
 
     # Combine params+body for schema signature
     all_params: dict[str, Any] = {**query_params}

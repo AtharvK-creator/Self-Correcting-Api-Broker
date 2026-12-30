@@ -51,6 +51,7 @@ def evaluate_confidence(
     risk_penalty: float = 0.0,
     threshold: float | None = None,
     min_evidence_count: int | None = None,
+    verified_successes: int | None = None,
 ) -> ConfidenceGateResult:
     """
     Evaluate whether deterministic evidence is sufficient.
@@ -83,6 +84,9 @@ def evaluate_confidence(
         if hasattr(c, "confidence") and c.confidence >= threshold * 0.7
     ]
     evidence_count = len(high_confidence_candidates)
+    if verified_successes is not None:
+        # Count observations of the same verified correction, never unrelated proposals.
+        evidence_count = verified_successes if high_confidence_candidates else 0
 
     sufficient = score >= threshold and evidence_count >= min_evidence
     candidate_ids = [

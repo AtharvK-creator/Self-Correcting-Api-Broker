@@ -1,0 +1,11 @@
+*
+!requirements.production.txt
+!app/
+!alembic/
+!alembic.ini
+!scripts/
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.key
+**/*.pem

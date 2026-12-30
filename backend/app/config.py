@@ -8,8 +8,28 @@ Secrets are never hardcoded.
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class VerificationRule(BaseModel):
+    """Operator-managed per ApiVersion rule. Only relative, correlation-bound GET polling."""
+    model_config = ConfigDict(extra="forbid")
+    success: dict[str, str | bool | int] = Field(min_length=1, max_length=12)
+    failure: dict[str, str | bool | int] = Field(default_factory=dict, max_length=12)
+    status_path: str | None = Field(default=None, pattern=r"^/(?:[a-zA-Z0-9_-]+/)+\{correlation_id\}$", max_length=200)
+
+    def matches(self, body, *, failure=False):
+        def match(key, expected):
+            current = body
+            for name in key.split("."):
+                if not isinstance(current, dict) or name not in current:
+                    return False
+                current = current[name]
+            return type(current) is type(expected) and current == expected
+
+        checks = self.failure if failure else self.success
+        return (any if failure else all)(match(k, v) for k, v in checks.items())
 
 
 class Settings(BaseSettings):
@@ -31,12 +51,16 @@ class Settings(BaseSettings):
     test_database_url: str = ""
 
     # LLM providers — all optional; broker degrades gracefully without them
+    llm_enabled: bool = True
+    public_repair_symbols: tuple[str, ...] = ()
+    skip_redundant_mock: bool = False
     llm_provider: Literal["gemini", "groq", "mock"] = "mock"
     gemini_api_key: str = ""
     groq_api_key: str = ""
-    llm_max_tokens: int = 2048
-    llm_timeout_seconds: int = 30
-    llm_cost_budget_usd_per_request: float = 0.05
+    llm_max_tokens: int = Field(default=2048, ge=1, le=16384)
+    llm_timeout_seconds: int = Field(default=30, ge=1, le=120)
+    llm_call_upper_bound_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    llm_cost_budget_usd_per_request: float = Field(default=0.05, ge=0, allow_inf_nan=False)
 
     # Recovery engine thresholds (configurable experimental parameters)
     confidence_threshold: float = 0.65
@@ -48,13 +72,26 @@ class Settings(BaseSettings):
     ranking_weight_provenance_quality: float = 0.10
 
     # Upstream execution
-    upstream_timeout_seconds: int = 30
-    upstream_max_redirects: int = 3
+    approval_ttl_seconds: int = Field(default=1800, ge=60, le=86400)
+    request_max_bytes: int = Field(default=1048576, ge=1024, le=16777216)
+    upstream_max_bytes: int = Field(default=4194304, ge=1024, le=16777216)
+    dispatches_per_minute: int = Field(default=100, ge=1)
+    recoveries_per_minute: int = Field(default=50, ge=1)
+    model_calls_per_minute: int = Field(default=10, ge=0)
+    verification_rules: dict[str, VerificationRule] = Field(default_factory=dict)
+    circuit_failures: int = Field(default=6, ge=2, le=100)
+    circuit_seconds: int = Field(default=30, ge=1, le=3600)
+    api_retries_per_minute: int = Field(default=30, ge=1)
+    request_deadline_seconds: int = Field(default=65, ge=1, le=600)
+    poll_interval_seconds: int = Field(default=30, ge=5, le=3600)
+    operation_ttl_seconds: int = Field(default=86400, ge=60)
+    upstream_timeout_seconds: int = Field(default=30, ge=1, le=120)
+    upstream_max_redirects: int = Field(default=3, ge=0, le=5)
     upstream_verify_tls: bool = True
     upstream_allowed_hosts: str = ""  # comma-separated; empty = registry only
 
     # CORS
-    cors_allow_origins: str = "http://localhost:3000"
+    cors_allow_origins: str = "http://localhost:3000,http://localhost:3005"
 
     # JWT
     jwt_access_token_expire_minutes: int = 60
@@ -69,6 +106,30 @@ class Settings(BaseSettings):
                 "Set a real secret (≥32 chars) in your .env file."
             )
         return v
+
+    @model_validator(mode="after")
+    def production_controls(self):
+        if self.app_env != "production":
+            return self
+        from urllib.parse import urlsplit
+        if len(set(self.secret_key)) < 12 or any(x in self.secret_key.lower() for x in
+                ("changeme", "change-me", "placeholder", "dev-secret", "test-secret")):
+            raise ValueError("Configure a unique production signing secret")
+        for url in (self.database_url, self.database_url_sync):
+            db = urlsplit(url)
+            if not db.scheme.startswith("postgresql") or any(x in (db.password or "").lower()
+                    for x in ("changeme", "change-me", "test_password", "placeholder")):
+                raise ValueError("Configure production PostgreSQL credentials")
+        for origin in self.cors_origins_list:
+            parsed = urlsplit(origin)
+            if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                    or "*" in origin or parsed.path or parsed.query or parsed.fragment):
+                raise ValueError("CORS requires exact HTTPS origins in production")
+        if not self.upstream_verify_tls or not self.allowed_upstream_hosts or any("*" in h for h in self.allowed_upstream_hosts):
+            raise ValueError("Production requires verified TLS and an explicit upstream host list")
+        if self.llm_enabled and self.llm_provider != "mock" and not getattr(self, self.llm_provider + "_api_key").strip():
+            raise ValueError("Configure provider credentials or disable LLM escalation")
+        return self
 
     @property
     def ranking_weights(self) -> dict[str, float]:

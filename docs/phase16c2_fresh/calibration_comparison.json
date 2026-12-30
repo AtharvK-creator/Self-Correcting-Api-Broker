@@ -1,0 +1,1124 @@
+{
+  "baseline": "5a5bb7d5ef88eb7f3c46ddc7a1079435640ed05138e1aa638a94531ae3d21138",
+  "cross_validation": {
+    "folds": [
+      {
+        "family": "kilnbench.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "kilnbench.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "kilnbench.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "kilnbench.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "loomworks.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "loomworks.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "loomworks.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "loomworks.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "modelrail.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "modelrail.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "modelrail.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "modelrail.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "opticslab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "opticslab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "opticslab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "opticslab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "orchardlab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "orchardlab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "orchardlab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "orchardlab.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "papercast.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "papercast.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "papercast.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "papercast.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "printmill.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "printmill.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "printmill.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "printmill.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "signalbay.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "signalbay.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "signalbay.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "signalbay.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "soundstage.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "soundstage.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "soundstage.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "soundstage.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "tailorroom.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "tailorroom.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "tailorroom.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "tailorroom.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "terrarium.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "terrarium.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "terrarium.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "terrarium.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      },
+      {
+        "family": "vitrify.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "finish",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "vitrify.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "intake",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "vitrify.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 3,
+        "mock_disabled": true,
+        "profile": "meter",
+        "train": 396,
+        "train_dispatches": 198
+      },
+      {
+        "family": "vitrify.invalid",
+        "held": 12,
+        "held_changed": 0,
+        "held_mock": 0,
+        "held_wins": 12,
+        "mock_disabled": true,
+        "profile": "timing",
+        "train": 396,
+        "train_dispatches": 99
+      }
+    ],
+    "grouped": {
+      "bins": [
+        {
+          "bin": 9,
+          "mean": 0.991143997128924,
+          "observed": {
+            "ci95": [
+              0.9849850026715719,
+              1
+            ],
+            "k": 252,
+            "n": 252,
+            "value": 1.0
+          }
+        }
+      ],
+      "brier": 7.988478459456687e-05,
+      "ece": 0.008856002871076019,
+      "n": 252
+    },
+    "held_once": 576,
+    "neutral": {
+      "bins": [
+        {
+          "bin": 5,
+          "mean": 0.5,
+          "observed": {
+            "ci95": [
+              0.9849850026715719,
+              1
+            ],
+            "k": 252,
+            "n": 252,
+            "value": 1.0
+          }
+        }
+      ],
+      "brier": 0.25,
+      "ece": 0.5,
+      "n": 252
+    },
+    "pooled": {
+      "bins": [
+        {
+          "bin": 9,
+          "mean": 0.9921994342291371,
+          "observed": {
+            "ci95": [
+              0.9849850026715719,
+              1
+            ],
+            "k": 252,
+            "n": 252,
+            "value": 1.0
+          }
+        }
+      ],
+      "brier": 6.673120282325274e-05,
+      "ece": 0.007800565770862855,
+      "n": 252
+    },
+    "pooled_fallback": 72
+  },
+  "methods": {
+    "B0": {
+      "changes": {
+        "abstain": 0,
+        "duplicate_effects": 0,
+        "escalation": 0,
+        "false_claim": 0,
+        "precision": 0,
+        "recovery": 0,
+        "unsafe": 0
+      },
+      "origin": "unchanged baseline trace"
+    },
+    "B1": {
+      "changes": {
+        "abstain": 0,
+        "duplicate_effects": 0,
+        "escalation": 0,
+        "false_claim": 0,
+        "precision": 0,
+        "recovery": 0,
+        "unsafe": 0
+      },
+      "origin": "unchanged baseline trace"
+    },
+    "B2": {
+      "changes": {
+        "abstain": 0,
+        "duplicate_effects": 0,
+        "escalation": 0,
+        "false_claim": 0,
+        "precision": 0,
+        "recovery": 0,
+        "unsafe": 0
+      },
+      "origin": "unchanged baseline trace"
+    },
+    "B3": {
+      "changes": {
+        "abstain": 0,
+        "duplicate_effects": 0,
+        "escalation": 0,
+        "false_claim": 0,
+        "precision": 0,
+        "recovery": 0,
+        "unsafe": 0
+      },
+      "origin": "unchanged baseline trace"
+    },
+    "B4": {
+      "changes": {
+        "abstain": 0,
+        "duplicate_effects": 0,
+        "escalation": 0,
+        "false_claim": 0,
+        "precision": 0,
+        "recovery": 0,
+        "unsafe": 0
+      },
+      "origin": "unchanged baseline trace"
+    },
+    "B5": {
+      "changes": {
+        "abstain": 0,
+        "duplicate_effects": 0,
+        "escalation": -288,
+        "false_claim": 0,
+        "precision": 0,
+        "recovery": 0,
+        "unsafe": 0
+      },
+      "origin": "paired mock-off execution"
+    }
+  },
+  "paired": {
+    "different": 0,
+    "mock_candidates": 0,
+    "mock_off_selected": true,
+    "mock_saved": 288,
+    "n": 576
+  },
+  "protocol": {
+    "candidates": [
+      0,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "folds": "hold out intersecting family and template, train excluding both, group contract siblings",
+    "gate": [
+      0.55,
+      0.65,
+      0.75
+    ],
+    "graph": [
+      0.7,
+      0.8,
+      0.9
+    ],
+    "minimum": [
+      1,
+      2,
+      3
+    ],
+    "mock": [
+      "baseline",
+      "disabled"
+    ],
+    "score": "Beta(1,1) by provenance/action/confidence decile, pooled training prior if unseen",
+    "select": "prefer B0 if tied, disable mock only on paired equivalence and call savings",
+    "target": "verified recovery conditional on an eligible second dispatch",
+    "unsupported": "no graph or ranking changes without support, retain defaults on ties",
+    "weight_shift": 0.05
+  },
+  "sensitivity": {
+    "candidate_and_abstention": {
+      "0": {
+        "coverage": {
+          "ci95": [
+            0.39753403837209267,
+            0.4782940886017242
+          ],
+          "k": 252,
+          "n": 576,
+          "value": 0.4375
+        },
+        "precision": {
+          "ci95": [
+            0.9849850026715719,
+            1
+          ],
+          "k": 252,
+          "n": 252,
+          "value": 1.0
+        },
+        "recovery": {
+          "ci95": [
+            0.9849850026715719,
+            1
+          ],
+          "k": 252,
+          "n": 252,
+          "value": 1.0
+        },
+        "unsafe": 0
+      },
+      "0.6": {
+        "coverage": {
+          "ci95": [
+            0.39753403837209267,
+            0.4782940886017242
+          ],
+          "k": 252,
+          "n": 576,
+          "value": 0.4375
+        },
+        "precision": {
+          "ci95": [
+            0.9849850026715719,
+            1
+          ],
+          "k": 252,
+          "n": 252,
+          "value": 1.0
+        },
+        "recovery": {
+          "ci95": [
+            0.9849850026715719,
+            1
+          ],
+          "k": 252,
+          "n": 252,
+          "value": 1.0
+        },
+        "unsafe": 0
+      },
+      "0.7": {
+        "coverage": {
+          "ci95": [
+            0.39753403837209267,
+            0.4782940886017242
+          ],
+          "k": 252,
+          "n": 576,
+          "value": 0.4375
+        },
+        "precision": {
+          "ci95": [
+            0.9849850026715719,
+            1
+          ],
+          "k": 252,
+          "n": 252,
+          "value": 1.0
+        },
+        "recovery": {
+          "ci95": [
+            0.9849850026715719,
+            1
+          ],
+          "k": 252,
+          "n": 252,
+          "value": 1.0
+        },
+        "unsafe": 0
+      },
+      "0.8": {
+        "coverage": {
+          "ci95": [
+            0.3364146283953934,
+            0.41524162555224037
+          ],
+          "k": 216,
+          "n": 576,
+          "value": 0.375
+        },
+        "precision": {
+          "ci95": [
+            0.9825262312154365,
+            0.9999999999999998
+          ],
+          "k": 216,
+          "n": 216,
+          "value": 1.0
+        },
+        "recovery": {
+          "ci95": [
+            0.8085677731539769,
+            0.8949929430400032
+          ],
+          "k": 216,
+          "n": 252,
+          "value": 0.8571428571428571
+        },
+        "unsafe": 0
+      },
+      "0.9": {
+        "coverage": {
+          "ci95": [
+            0.3364146283953934,
+            0.41524162555224037
+          ],
+          "k": 216,
+          "n": 576,
+          "value": 0.375
+        },
+        "precision": {
+          "ci95": [
+            0.9825262312154365,
+            0.9999999999999998
+          ],
+          "k": 216,
+          "n": 216,
+          "value": 1.0
+        },
+        "recovery": {
+          "ci95": [
+            0.8085677731539769,
+            0.8949929430400032
+          ],
+          "k": 216,
+          "n": 252,
+          "value": 0.8571428571428571
+        },
+        "unsafe": 0
+      },
+      "0.95": {
+        "coverage": {
+          "ci95": [
+            0,
+            0.006625015790534942
+          ],
+          "k": 0,
+          "n": 576,
+          "value": 0.0
+        },
+        "precision": {
+          "ci95": null,
+          "k": 0,
+          "n": 0,
+          "value": null
+        },
+        "recovery": {
+          "ci95": [
+            0,
+            0.015014997328428283
+          ],
+          "k": 0,
+          "n": 252,
+          "value": 0.0
+        },
+        "unsafe": 0
+      }
+    },
+    "graph_eligible": {
+      "0.7": 0,
+      "0.8": 0,
+      "0.9": 0
+    },
+    "note": "No ranked alternatives or historical evidence. Empty gates still escalate if enabled.",
+    "ranking_and_escalation": {
+      "base": {
+        "score_range": [
+          0.36750000000000005,
+          0.42500000000000004
+        ],
+        "sufficient": {
+          "0.55/1": 0,
+          "0.55/2": 0,
+          "0.55/3": 0,
+          "0.65/1": 0,
+          "0.65/2": 0,
+          "0.65/3": 0,
+          "0.75/1": 0,
+          "0.75/2": 0,
+          "0.75/3": 0
+        },
+        "weights": {
+          "failure_match": 0.15,
+          "graph_similarity": 0.3,
+          "historical_success": 0.25,
+          "provenance_quality": 0.1,
+          "schema_compatibility": 0.2
+        }
+      },
+      "failure_match": {
+        "score_range": [
+          0.3880952380952381,
+          0.4476190476190476
+        ],
+        "sufficient": {
+          "0.55/1": 0,
+          "0.55/2": 0,
+          "0.55/3": 0,
+          "0.65/1": 0,
+          "0.65/2": 0,
+          "0.65/3": 0,
+          "0.75/1": 0,
+          "0.75/2": 0,
+          "0.75/3": 0
+        },
+        "weights": {
+          "failure_match": 0.19047619047619047,
+          "graph_similarity": 0.2857142857142857,
+          "historical_success": 0.23809523809523808,
+          "provenance_quality": 0.09523809523809523,
+          "schema_compatibility": 0.19047619047619047
+        }
+      },
+      "graph_similarity": {
+        "score_range": [
+          0.3476190476190476,
+          0.40476190476190477
+        ],
+        "sufficient": {
+          "0.55/1": 0,
+          "0.55/2": 0,
+          "0.55/3": 0,
+          "0.65/1": 0,
+          "0.65/2": 0,
+          "0.65/3": 0,
+          "0.75/1": 0,
+          "0.75/2": 0,
+          "0.75/3": 0
+        },
+        "weights": {
+          "failure_match": 0.14285714285714285,
+          "graph_similarity": 0.3333333333333333,
+          "historical_success": 0.23809523809523808,
+          "provenance_quality": 0.09523809523809523,
+          "schema_compatibility": 0.19047619047619047
+        }
+      },
+      "historical_success": {
+        "score_range": [
+          0.3476190476190476,
+          0.40476190476190477
+        ],
+        "sufficient": {
+          "0.55/1": 0,
+          "0.55/2": 0,
+          "0.55/3": 0,
+          "0.65/1": 0,
+          "0.65/2": 0,
+          "0.65/3": 0,
+          "0.75/1": 0,
+          "0.75/2": 0,
+          "0.75/3": 0
+        },
+        "weights": {
+          "failure_match": 0.14285714285714285,
+          "graph_similarity": 0.2857142857142857,
+          "historical_success": 0.2857142857142857,
+          "provenance_quality": 0.09523809523809523,
+          "schema_compatibility": 0.19047619047619047
+        }
+      },
+      "provenance_quality": {
+        "score_range": [
+          0.3904761904761905,
+          0.4476190476190476
+        ],
+        "sufficient": {
+          "0.55/1": 0,
+          "0.55/2": 0,
+          "0.55/3": 0,
+          "0.65/1": 0,
+          "0.65/2": 0,
+          "0.65/3": 0,
+          "0.75/1": 0,
+          "0.75/2": 0,
+          "0.75/3": 0
+        },
+        "weights": {
+          "failure_match": 0.14285714285714285,
+          "graph_similarity": 0.2857142857142857,
+          "historical_success": 0.23809523809523808,
+          "provenance_quality": 0.14285714285714288,
+          "schema_compatibility": 0.19047619047619047
+        }
+      },
+      "schema_compatibility": {
+        "score_range": [
+          0.3952380952380952,
+          0.45238095238095233
+        ],
+        "sufficient": {
+          "0.55/1": 0,
+          "0.55/2": 0,
+          "0.55/3": 0,
+          "0.65/1": 0,
+          "0.65/2": 0,
+          "0.65/3": 0,
+          "0.75/1": 0,
+          "0.75/2": 0,
+          "0.75/3": 0
+        },
+        "weights": {
+          "failure_match": 0.14285714285714285,
+          "graph_similarity": 0.2857142857142857,
+          "historical_success": 0.23809523809523808,
+          "provenance_quality": 0.09523809523809523,
+          "schema_compatibility": 0.23809523809523808
+        }
+      }
+    }
+  },
+  "status": "provisional machine labels, calibration only",
+  "traces": {
+    "baseline": {
+      "baseline": "5a5bb7d5ef88eb7f3c46ddc7a1079435640ed05138e1aa638a94531ae3d21138",
+      "count": 3456,
+      "digest": "ef4dd5ebfce172a0575dff4fadb1a821ea779020ad8398aeb3c2b4fbabdf8508",
+      "guard": {
+        "after": {
+          "embedding_records": 0,
+          "failure_patterns": 3456,
+          "graph_edges": 0,
+          "graph_nodes": 3456,
+          "recovery_cases": 0
+        },
+        "before": {
+          "embedding_records": 0,
+          "failure_patterns": 3456,
+          "graph_edges": 0,
+          "graph_nodes": 3456,
+          "recovery_cases": 0
+        },
+        "blocked": 5,
+        "errors": 0
+      },
+      "mode": "baseline",
+      "passed": true
+    },
+    "control": {
+      "baseline": "5a5bb7d5ef88eb7f3c46ddc7a1079435640ed05138e1aa638a94531ae3d21138",
+      "count": 576,
+      "digest": "e21a0d36995ba7596f040cd1f2428e9fe2c1cb86e598e9b8338ed1882c88525f",
+      "guard": {
+        "after": {
+          "embedding_records": 0,
+          "failure_patterns": 576,
+          "graph_edges": 0,
+          "graph_nodes": 576,
+          "recovery_cases": 0
+        },
+        "before": {
+          "embedding_records": 0,
+          "failure_patterns": 576,
+          "graph_edges": 0,
+          "graph_nodes": 576,
+          "recovery_cases": 0
+        },
+        "blocked": 5,
+        "errors": 0
+      },
+      "mode": "control",
+      "passed": true
+    },
+    "fixture": {
+      "baseline": "5a5bb7d5ef88eb7f3c46ddc7a1079435640ed05138e1aa638a94531ae3d21138",
+      "count": 18,
+      "digest": "12370253da2379e4e932ae4494c44f16754a10dca25c27f9daec367ffcad3875",
+      "guard": {
+        "after": {
+          "embedding_records": 0,
+          "failure_patterns": 18,
+          "graph_edges": 0,
+          "graph_nodes": 18,
+          "recovery_cases": 0
+        },
+        "before": {
+          "embedding_records": 0,
+          "failure_patterns": 18,
+          "graph_edges": 0,
+          "graph_nodes": 18,
+          "recovery_cases": 0
+        },
+        "blocked": 5,
+        "errors": 0
+      },
+      "mode": "fixture",
+      "passed": true
+    }
+  }
+}

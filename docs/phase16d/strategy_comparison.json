@@ -1,0 +1,370 @@
+{
+  "primary": "B5 versus B0",
+  "reference": "B0",
+  "by_dataset": {
+    "tool_public": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    },
+    "tool_errors": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    },
+    "tau_airline": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    },
+    "tau_retail": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    },
+    "reserved_family": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    },
+    "reserved_version": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    },
+    "prior_final": {
+      "B1": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B2": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B3": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B4": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      },
+      "B5": {
+        "pairs": 0,
+        "arm_only": null,
+        "B0_only": null,
+        "both": null,
+        "neither": null,
+        "gain": null,
+        "ci95": null,
+        "mcnemar_p": null
+      }
+    }
+  }
+}

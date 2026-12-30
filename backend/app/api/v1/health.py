@@ -26,7 +26,7 @@ async def health_live():
     return {
         "status": "ok",
         "uptime_seconds": round(time.time() - _start_time, 1),
-        "version": "0.1.0",
+        "version": "2.0.0",
     }
 
 
@@ -40,7 +40,7 @@ async def health_ready(db: AsyncSession = Depends(get_db)):
         await db.execute(text("SELECT 1"))
         db_status = "ok"
     except Exception as exc:
-        logger.warning("health_db_unreachable", error=str(exc))
+        logger.warning("health_db_unreachable", error=type(exc).__name__)
         from fastapi import HTTPException
         raise HTTPException(
             status_code=503,

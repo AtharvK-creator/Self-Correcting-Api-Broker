@@ -15,8 +15,8 @@ FINAL_DECISIONS #13: pgvector is the authoritative vector store.
 
 from __future__ import annotations
 
+import asyncio
 import uuid
-from typing import Any
 
 import networkx as nx
 import numpy as np
@@ -24,7 +24,8 @@ import structlog
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.graph import EmbeddingRecord, GraphEdge, GraphNode
+from app.failures.patterns import DEFAULT_SCOPE
+from app.models.graph import GraphEdge, GraphNode
 
 logger = structlog.get_logger(__name__)
 
@@ -54,7 +55,6 @@ def _build_networkx_graph(nodes: list[GraphNode], edges: list[GraphEdge]) -> nx.
         G.add_node(
             str(node.id),
             node_type=node.node_type,
-            label=node.label,
         )
     for edge in edges:
         G.add_edge(
@@ -71,18 +71,13 @@ def _run_node2vec(G: nx.DiGraph) -> dict[str, np.ndarray]:
     Run node2vec on a NetworkX graph.
 
     Returns a mapping of node_id (str) → 128-dim embedding vector.
-    Falls back to random embeddings if the graph is too small.
+    Isolated nodes have no structural evidence.
     """
     from node2vec import Node2Vec
 
-    if G.number_of_nodes() < 2:
-        logger.warning("node2vec_graph_too_small", nodes=G.number_of_nodes())
-        return {
-            node: np.random.default_rng(42).standard_normal(EMBEDDING_DIM).astype(np.float32)
-            for node in G.nodes()
-        }
+    if G.number_of_edges() == 0:
+        return {}
 
-    # node2vec requires an undirected graph for random walks
     G_undirected = G.to_undirected()
 
     n2v = Node2Vec(
@@ -93,9 +88,9 @@ def _run_node2vec(G: nx.DiGraph) -> dict[str, np.ndarray]:
         p=_N2V_P,
         q=_N2V_Q,
         workers=_N2V_WORKERS,
-        quiet=True,
+        seed=42, quiet=True,
     )
-    model = n2v.fit(window=_N2V_WINDOW, min_count=1, batch_words=4)
+    model = n2v.fit(seed=42, window=_N2V_WINDOW, min_count=1, batch_words=4)
 
     embeddings = {}
     for node_id in G.nodes():
@@ -103,7 +98,7 @@ def _run_node2vec(G: nx.DiGraph) -> dict[str, np.ndarray]:
             vec = model.wv[node_id].astype(np.float32)
         else:
             # Node not in vocabulary (isolated) — use zero vector
-            vec = np.zeros(EMBEDDING_DIM, dtype=np.float32)
+            continue
         embeddings[node_id] = vec
 
     logger.info(
@@ -122,145 +117,116 @@ class EmbeddingPipeline:
     Safe to call incrementally: upserts embeddings rather than bulk-replacing.
     """
 
-    def __init__(self, db: AsyncSession):
+    def __init__(self, db: AsyncSession, scope=None):
+        self.scope = scope or DEFAULT_SCOPE
         self.db = db
 
-    async def run_full_pipeline(self) -> dict[str, int]:
-        """
-        Load all nodes and edges from PostgreSQL, run node2vec, store embeddings.
-
-        Returns stats: {"nodes_loaded", "embeddings_stored", "embeddings_updated"}
-        """
-        # Load nodes
-        nodes_result = await self.db.execute(select(GraphNode))
-        nodes: list[GraphNode] = nodes_result.scalars().all()
-
-        # Load edges
-        edges_result = await self.db.execute(select(GraphEdge))
-        edges: list[GraphEdge] = edges_result.scalars().all()
-
-        if not nodes:
-            logger.info("embedding_pipeline_no_nodes")
-            return {"nodes_loaded": 0, "embeddings_stored": 0, "embeddings_updated": 0}
-
-        G = _build_networkx_graph(nodes, edges)
-
-        logger.info(
-            "embedding_pipeline_start",
-            nodes=G.number_of_nodes(),
-            edges=G.number_of_edges(),
-        )
-
-        embeddings = _run_node2vec(G)
-
-        stored = updated = 0
-        node_id_map = {str(n.id): n for n in nodes}
-
-        for node_id_str, vector in embeddings.items():
-            node = node_id_map.get(node_id_str)
-            if not node:
-                continue
-
-            await self._upsert_embedding(
-                graph_node_id=node.id,
-                vector=vector,
-            )
-            stored += 1
-
-        await self.db.flush()
-
-        logger.info(
-            "embedding_pipeline_complete",
-            nodes_loaded=len(nodes),
-            embeddings_stored=stored,
-        )
-        return {
-            "nodes_loaded": len(nodes),
-            "embeddings_stored": stored,
-            "embeddings_updated": updated,
-        }
+    async def run_full_pipeline(self) -> dict:
+        """Rebuild a single comparable space for the scope, within offline resource limits."""
+        return await self._train(None)
 
     async def run_incremental(self, node_ids: list[uuid.UUID]) -> int:
-        """
-        Run embedding update for a specific set of nodes and their neighbors.
-
-        Used after graph construction for a single request to update affected embeddings.
-        Pulls the 2-hop neighborhood of each node and re-embeds the subgraph.
-        """
         if not node_ids:
             return 0
+        if len(node_ids) > 64:
+            raise ValueError("At most 64 refresh seeds per batch")
+        stats = await self._train(set(node_ids))
+        return stats["embeddings_stored"]
 
-        # Load the k-hop subgraph
-        all_node_ids: set[uuid.UUID] = set(node_ids)
-        for node_id in node_ids:
-            hop_result = await self.db.execute(
-                select(GraphEdge).where(
-                    (GraphEdge.source_node_id == node_id) |
-                    (GraphEdge.target_node_id == node_id)
-                )
-            )
-            for edge in hop_result.scalars().all():
-                all_node_ids.add(edge.source_node_id)
-                all_node_ids.add(edge.target_node_id)
+    async def refresh_stale(self, limit=32):
+        if not 1 <= limit <= 64:
+            raise ValueError("Invalid batch size")
+        seeds = await self.db.scalars(text("""
+            SELECT s.graph_node_id FROM scap_embedding_status s
+            WHERE s.application_id=:application_id AND s.environment_id=:environment_id AND s.is_stale
+              AND EXISTS (SELECT FROM graph_edges g
+                WHERE g.application_id=s.application_id AND g.environment_id=s.environment_id
+                  AND (g.source_node_id=s.graph_node_id OR g.target_node_id=s.graph_node_id)
+                  AND g.source_node_id <> g.target_node_id AND g.weight > 0
+                  AND g.verification_status IN ('OBSERVED','VERIFIED'))
+            ORDER BY s.generated_at NULLS FIRST, s.graph_node_id LIMIT :limit
+        """), {**self.scope, "limit": limit})
+        return await self.run_incremental(list(seeds))
 
-        nodes_result = await self.db.execute(
-            select(GraphNode).where(GraphNode.id.in_(list(all_node_ids)))
-        )
-        nodes = nodes_result.scalars().all()
+    async def _train(self, seeds):
+        stats = dict(nodes_loaded=0, embeddings_stored=0, embeddings_updated=0, skipped=0)
+        key = uuid.uuid5(self.scope["environment_id"], "scap-embeddings")
+        if not await self.db.scalar(text("SELECT pg_try_advisory_xact_lock(:key)"),
+                                    {"key": int.from_bytes(key.bytes[:8], "big", signed=True)}):
+            return {**stats, "busy": True}
+        edge = GraphEdge
+        eligible = select(edge.source_node_id, edge.target_node_id, edge.edge_type, edge.weight).filter_by(
+            **self.scope).where(edge.verification_status.in_(["OBSERVED", "VERIFIED"]),
+                               edge.source_node_id != edge.target_node_id, edge.weight > 0)
+        if seeds is not None:
+            ids = set(await self.db.scalars(select(GraphNode.id).filter_by(**self.scope).where(GraphNode.id.in_(seeds))))
+            frontier = ids.copy()
+            for _ in range(2):
+                if not frontier:
+                    break
+                pairs = await self.db.execute(eligible.where(
+                    edge.source_node_id.in_(frontier) | edge.target_node_id.in_(frontier)
+                ).order_by(edge.id).limit(2048))
+                neighbors = {n for row in pairs for n in row[:2]}
+                frontier = set(sorted(neighbors - ids)[:512-len(ids)])
+                ids.update(frontier)
+            if not ids:
+                return stats
+        else:
+            ids = set(await self.db.scalars(select(GraphNode.id).filter_by(**self.scope).limit(10001)))
+            if len(ids) > 10000:
+                raise ValueError("Full graph exceeds the 10000-node training budget")
+        # Read revisions before edges. Concurrent changes invalidate the resulting snapshot automatically.
+        nodes = (await self.db.execute(text("""
+            SELECT n.id, n.node_type, n.embedding_revision, e.id AS existing
+            FROM graph_nodes n LEFT JOIN embedding_records e ON e.graph_node_id=n.id
+              AND e.application_id=n.application_id AND e.model_name='node2vec' AND e.model_version='v1.0'
+            WHERE n.application_id=:application_id AND n.environment_id=:environment_id
+              AND n.id=ANY(CAST(:ids AS uuid[])) ORDER BY n.id
+        """), {**self.scope, "ids": list(ids)})).all()
+        stats["nodes_loaded"] = len(nodes)
+        cap = 4096 if seeds is not None else 50000
+        edges = (await self.db.execute(eligible.where(edge.source_node_id.in_(ids), edge.target_node_id.in_(ids))
+                                       .order_by(edge.id).limit(cap + 1))).all()
+        if len(edges) > cap:
+            raise ValueError("Graph exceeds the training edge budget")
+        graph = _build_networkx_graph(nodes, edges)
+        graph.remove_nodes_from(list(nx.isolates(graph)))
+        if graph.number_of_nodes() < 2:
+            return stats
+        # Node2Vec allocates second-order transition tables proportional to squared degree.
+        if sum(d*d for _, d in graph.degree()) > 2000000:
+            raise ValueError("Graph exceeds the transition budget")
+        vectors = await asyncio.to_thread(_run_node2vec, graph)
+        space = uuid.uuid4()
+        for row in nodes:
+            vector = vectors.get(str(row.id))
+            if vector is None:
+                stats["skipped"] += 1
+                continue
+            written = await self._upsert_embedding(row.id, vector, space_id=space, revision=row.embedding_revision)
+            stats["embeddings_stored"] += int(written)
+            stats["embeddings_updated"] += int(written and row.existing is not None)
+            stats["skipped"] += int(not written)
+        return {**stats, "space_id": str(space)}
 
-        edges_result = await self.db.execute(
-            select(GraphEdge).where(
-                GraphEdge.source_node_id.in_(list(all_node_ids))
-            )
-        )
-        edges = edges_result.scalars().all()
-
-        if len(nodes) < 2:
-            return 0
-
-        G = _build_networkx_graph(nodes, edges)
-        embeddings = _run_node2vec(G)
-
-        count = 0
-        node_id_map = {str(n.id): n for n in nodes}
-        for node_id_str, vector in embeddings.items():
-            node = node_id_map.get(node_id_str)
-            if node and node.id in all_node_ids:
-                await self._upsert_embedding(node.id, vector)
-                count += 1
-
-        await self.db.flush()
-        return count
-
-    async def _upsert_embedding(
-        self,
-        graph_node_id: uuid.UUID,
-        vector: np.ndarray,
-    ) -> None:
-        """Upsert a single embedding record via raw SQL for pgvector compatibility."""
-        vector_str = f"[{','.join(str(float(v)) for v in vector)}]"
-        rec_id = uuid.uuid4()
-        await self.db.execute(
-            select(EmbeddingRecord).where(
-                EmbeddingRecord.graph_node_id == graph_node_id,
-                EmbeddingRecord.model_name == EMBEDDING_STRATEGY,
-                EmbeddingRecord.model_version == "v1.0",
-            )
-        )
-        # Use raw SQL to handle vector type seamlessly across dialects
-        await self.db.execute(
-            text("""
-                INSERT INTO embedding_records (id, graph_node_id, model_name, model_version, dimension, embedding)
-                VALUES (:id, :graph_node_id, :model_name, :model_version, :dimension, CAST(:embedding AS vector))
-                ON CONFLICT (graph_node_id, model_name, model_version)
-                DO UPDATE SET embedding = EXCLUDED.embedding
-            """),
-            {
-                "id": rec_id,
-                "graph_node_id": graph_node_id,
-                "model_name": EMBEDDING_STRATEGY,
-                "model_version": "v1.0",
-                "dimension": EMBEDDING_DIM,
-                "embedding": vector_str,
-            },
-        )
+    async def _upsert_embedding(self, graph_node_id, vector, *, space_id=uuid.UUID(int=0), revision=None):
+        vector = np.asarray(vector, dtype=np.float32)
+        if vector.shape != (EMBEDDING_DIM,) or not np.isfinite(vector).all() or not np.linalg.norm(vector):
+            raise ValueError("Expected a finite nonzero 128-dimensional vector")
+        result = await self.db.scalar(text("""
+            INSERT INTO embedding_records (id, application_id, graph_node_id, model_name, model_version,
+                                            dimension, embedding, space_id, source_revision, generated_at)
+            SELECT :id, application_id, id, 'node2vec', 'v1.0', 128, CAST(:vector AS vector),
+                   :space, embedding_revision, clock_timestamp() FROM graph_nodes
+            WHERE application_id=:application_id AND environment_id=:environment_id AND id=:node
+              AND embedding_revision=COALESCE(:revision, embedding_revision)
+            ON CONFLICT (graph_node_id, model_name, model_version) DO UPDATE SET
+                embedding=EXCLUDED.embedding, dimension=EXCLUDED.dimension, space_id=EXCLUDED.space_id,
+                source_revision=EXCLUDED.source_revision, generated_at=EXCLUDED.generated_at
+            RETURNING graph_node_id
+        """), {**self.scope, "id": uuid.uuid4(), "node": graph_node_id, "space": space_id,
+               "revision": revision, "vector": str(vector.tolist())})
+        if result is None and revision is None:
+            raise ValueError("Embedding node outside scope")
+        return result is not None

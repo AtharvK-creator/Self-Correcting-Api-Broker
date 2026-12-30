@@ -3,11 +3,16 @@
  * View and register upstream APIs.
  */
 'use client';
+import Link from 'next/link';
+import {useAccess} from '../ops';
+import ImportPanel from './import-panel';
+
 
 import { useEffect, useState } from 'react';
 import { api, Api } from '@/lib/api';
 
 export default function ApisPage() {
+  const {write}=useAccess();
   const [apisList, setApisList] = useState<Api[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +27,8 @@ export default function ApisPage() {
 
   async function loadApis() {
     try {
-      const data = await api.apis.list();
+      setError(null);
+      const data = await api.apis.list(true);
       setApisList(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to load APIs');
@@ -70,7 +76,7 @@ export default function ApisPage() {
         background: 'rgba(15,17,23,0.95)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <a href="/dashboard" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700 }}>⚡ API Broker</a>
+          <Link href="/dashboard" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700 }}>⚡ API Broker</Link>
           <span style={{ color: '#475569' }}>/</span>
           <span style={{ fontWeight: 600, color: '#f1f5f9' }}>API Registry</span>
         </div>
@@ -80,6 +86,9 @@ export default function ApisPage() {
         <h1 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem', color: '#f1f5f9' }}>
           Upstream API Registry
         </h1>
+
+        {error && <p role="alert">{error} <button onClick={loadApis}>Retry</button></p>}
+        {write && <><ImportPanel onRegistered={loadApis} />
 
         {/* Create form */}
         <section style={{
@@ -166,6 +175,7 @@ export default function ApisPage() {
           </form>
         </section>
 
+        </>}
         {/* APIs list */}
         <section>
           <h2 style={{ fontSize: '1rem', fontWeight: 600, color: '#f1f5f9', marginBottom: '1rem' }}>
@@ -176,7 +186,7 @@ export default function ApisPage() {
             <div style={{ color: '#64748b' }}>Loading APIs…</div>
           ) : apisList.length === 0 ? (
             <div style={{ color: '#64748b', background: '#1e293b55', padding: '2rem', textAlign: 'center', borderRadius: '8px' }}>
-              No APIs registered yet. Use the form above to register your first upstream service.
+              No APIs registered yet.
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -191,7 +201,7 @@ export default function ApisPage() {
                   alignItems: 'center',
                 }}>
                   <div>
-                    <div style={{ fontWeight: 600, color: '#f1f5f9', fontSize: '1rem' }}>{item.name}</div>
+                    <div style={{ fontWeight: 600, color: '#f1f5f9', fontSize: '1rem' }}><Link href={"/apis/"+item.id}>{item.name}</Link></div>
                     <div style={{ color: '#6366f1', fontSize: '0.85rem', fontFamily: 'monospace' }}>{item.base_url}</div>
                     {item.description && <div style={{ color: '#94a3b8', fontSize: '0.8rem', marginTop: '0.25rem' }}>{item.description}</div>}
                   </div>

@@ -1,0 +1,944 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Workshop Dispatch",
+    "version": "1.6"
+  },
+  "servers": [
+    {
+      "url": "https://workshop.invalid"
+    }
+  ],
+  "paths": {
+    "/weaving/tally": {
+      "put": {
+        "operationId": "tally",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/station": {
+      "put": {
+        "operationId": "station",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/switch": {
+      "put": {
+        "operationId": "switch",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "draft": {
+                    "type": "object",
+                    "properties": {
+                      "active": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "active"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "draft"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/sequence": {
+      "put": {
+        "operationId": "sequence",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "draft": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "picks": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 800
+                        }
+                      },
+                      "required": [
+                        "picks"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "draft"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/bundle": {
+      "put": {
+        "operationId": "bundle",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "draft": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "picks": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 800,
+                          "x-scap-aliases": [
+                            "strokes"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "picks"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "draft"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/wrap": {
+      "put": {
+        "operationId": "wrap",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "draft": {
+                    "type": "object",
+                    "properties": {
+                      "picks": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 800
+                      }
+                    },
+                    "required": [
+                      "picks"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "draft"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        },
+        "x-scap-repair": {
+          "op": "move",
+          "from": [
+            "payload",
+            "strokes"
+          ],
+          "path": [
+            "draft",
+            "picks"
+          ]
+        }
+      }
+    },
+    "/weaving/coat": {
+      "put": {
+        "operationId": "coat",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "finish": {
+                    "type": "string",
+                    "enum": [
+                      "matte",
+                      "satin"
+                    ]
+                  }
+                },
+                "required": [
+                  "finish"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        },
+        "x-scap-repair": {
+          "op": "enum_alias",
+          "path": [
+            "finish"
+          ],
+          "from": "flat",
+          "to": "matte"
+        }
+      }
+    },
+    "/weaving/measure": {
+      "put": {
+        "operationId": "measure",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scale": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500000
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "mm"
+                    ]
+                  }
+                },
+                "required": [
+                  "scale",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        },
+        "x-state": {
+          "metric": "scale",
+          "unit": "mm"
+        },
+        "x-scap-repair": {
+          "op": "convert_unit",
+          "path": [
+            "scale"
+          ],
+          "unit": "mm"
+        }
+      }
+    },
+    "/weaving/single": {
+      "put": {
+        "operationId": "single",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "samples": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 800
+                    },
+                    "x-scap-singleton": true
+                  }
+                },
+                "required": [
+                  "samples"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/legacy": {
+      "put": {
+        "operationId": "legacy",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800,
+                    "x-scap-aliases": [
+                      "strokes"
+                    ]
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/conditional": {
+      "put": {
+        "operationId": "conditional",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "picks": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 800,
+                        "x-scap-aliases": [
+                          "strokes"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "active"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "dependentRequired": {
+                      "active": [
+                        "picks"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/ambiguous": {
+      "put": {
+        "operationId": "ambiguous",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800,
+                    "x-scap-aliases": [
+                      "strokes"
+                    ]
+                  },
+                  "ceiling": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800,
+                    "x-scap-aliases": [
+                      "strokes"
+                    ]
+                  }
+                },
+                "required": [
+                  "ceiling",
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/denied": {
+      "put": {
+        "operationId": "denied",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/capacity": {
+      "put": {
+        "operationId": "capacity",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/revision": {
+      "put": {
+        "operationId": "revision",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/timeout": {
+      "put": {
+        "operationId": "timeout",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/throttle": {
+      "put": {
+        "operationId": "throttle",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    },
+    "/weaving/queued": {
+      "put": {
+        "operationId": "queued",
+        "parameters": [
+          {
+            "name": "work_zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "picks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 800
+                  }
+                },
+                "required": [
+                  "picks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Rejected"
+          }
+        }
+      }
+    }
+  }
+}

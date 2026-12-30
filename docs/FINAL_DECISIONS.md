@@ -21,5 +21,5 @@ This file records decisions that supersede earlier drafts.
 17. Redis, Kafka, service mesh, Kubernetes and dedicated graph DB are not MVP requirements.
 18. All research claims must be experimentally demonstrated.
 
-19. Antigravity should operate autonomously under `MASTER_PROMPT.md`; routine implementation plans do not require human approval.
+19. Local automation instructions are excluded from this public snapshot.
 20. Human review is required only for Level 3 architectural changes, Level 4 research-definition changes, security violations, genuine external blockers, or material ambiguity.

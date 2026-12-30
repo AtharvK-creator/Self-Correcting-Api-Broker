@@ -1,0 +1,165 @@
+{
+  "tool_vs_train": {
+    "n": 1200,
+    "reference_n": 6000,
+    "within_repeats": {
+      "text": 327,
+      "normalized": 939,
+      "family": 1196,
+      "structure": 1151,
+      "template": 759,
+      "public": 0
+    },
+    "reference_matches": {
+      "text": 413,
+      "normalized": 1195,
+      "family": 1200,
+      "structure": 1200,
+      "template": 1200,
+      "public": 0
+    },
+    "token_jaccard_at_least_80": 1199
+  },
+  "tool_vs_dev": {
+    "n": 1200,
+    "reference_n": 900,
+    "within_repeats": {
+      "text": 327,
+      "normalized": 939,
+      "family": 1196,
+      "structure": 1151,
+      "template": 759,
+      "public": 0
+    },
+    "reference_matches": {
+      "text": 259,
+      "normalized": 1046,
+      "family": 1200,
+      "structure": 1200,
+      "template": 1200,
+      "public": 0
+    },
+    "token_jaccard_at_least_80": 1152
+  },
+  "episodes_vs_tool_prior": {
+    "n": 40,
+    "reference_n": 6900,
+    "within_repeats": {
+      "text": 0,
+      "normalized": 8,
+      "family": 36,
+      "structure": 16,
+      "template": 5,
+      "public": 0
+    },
+    "reference_matches": {
+      "text": 0,
+      "normalized": 0,
+      "family": 0,
+      "structure": 0,
+      "template": 0,
+      "public": 0
+    },
+    "token_jaccard_at_least_80": 0
+  },
+  "tau_vs_tool_prior": {
+    "n": 165,
+    "reference_n": 6900,
+    "within_repeats": {
+      "text": 1,
+      "normalized": 4,
+      "family": 163,
+      "structure": 164,
+      "template": 4,
+      "public": 1
+    },
+    "reference_matches": {
+      "text": 0,
+      "normalized": 0,
+      "family": 0,
+      "structure": 0,
+      "template": 0,
+      "public": 0
+    },
+    "token_jaccard_at_least_80": 0
+  },
+  "tau_vs_archive_train_dev": {
+    "n": 165,
+    "reference_n": 520,
+    "within_repeats": {
+      "text": 1,
+      "normalized": 4,
+      "family": 163,
+      "structure": 164,
+      "template": 4,
+      "public": 1
+    },
+    "reference_matches": {
+      "text": 0,
+      "normalized": 0,
+      "family": 115,
+      "structure": 165,
+      "template": 0,
+      "public": 0
+    },
+    "token_jaccard_at_least_80": 0
+  },
+  "tau_vs_legacy_views": {
+    "n": 165,
+    "reference_n": 165,
+    "within_repeats": {
+      "text": 1,
+      "normalized": 4,
+      "family": 163,
+      "structure": 164,
+      "template": 4,
+      "public": 1
+    },
+    "reference_matches": {
+      "text": 157,
+      "normalized": 157,
+      "family": 165,
+      "structure": 165,
+      "template": 157,
+      "public": 157
+    },
+    "token_jaccard_at_least_80": 165
+  },
+  "cross_source_text": {
+    "episodes_vs_public": 0,
+    "tau_vs_others": 0
+  },
+  "reserved_version": {
+    "n": 443,
+    "families": 11,
+    "repeated_id": 0,
+    "repeated_structure": 6,
+    "development_family": 442,
+    "development_id": 0,
+    "development_structure": 0,
+    "development_service": 314,
+    "development_service_version": 0
+  },
+  "quarantine_overlap": {
+    "n": 616,
+    "families": 4,
+    "repeated_id": 0,
+    "repeated_structure": 413,
+    "development_family": 615,
+    "development_id": 0,
+    "development_structure": 0,
+    "development_service": 215,
+    "development_service_version": 0
+  },
+  "reserved_family": {
+    "n": 150,
+    "families": 6,
+    "repeated_id": 0,
+    "repeated_structure": 34,
+    "development_family": 0,
+    "development_id": 0,
+    "development_structure": 0,
+    "development_service": 0,
+    "development_service_version": 0
+  }
+}

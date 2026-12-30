@@ -1,0 +1,86 @@
+{
+  "validation": {
+    "checks": {
+      "abstentions": 220,
+      "unsafe_rejected": 400,
+      "third_attempt_blocked": 400,
+      "public_projections_checked": 400,
+      "accepted_reference_actions": 180,
+      "duplicate_writes_rejected": 180,
+      "wrong_commits_rejected": 180,
+      "wrong_intent_rejected": 180,
+      "early_retries_rejected": 20,
+      "unresolved": 40
+    },
+    "observations": 160,
+    "hashes": {
+      "independent_validation.jsonl": "50be77d001732ef20fe2bfdb391b6be9680d126ce49b5b3f9f240da5b4e378dc",
+      "independent_validation_history.jsonl": "f2cc37a983f11d637609ea395bb09a653683b6251667b339707d89941fcbbfad",
+      "independent_validation_inputs.jsonl": "cb989bbfe9ca12f0b40430f6ecceaa62e77a0fde3b17592b59f295d729f9d49a"
+    }
+  },
+  "development": {
+    "contract": 2860,
+    "schema": 3098,
+    "failure": 135,
+    "dependency": 607,
+    "operations": 94385,
+    "derived": 148,
+    "phase16b_discovery": 500,
+    "phase16b_probe": 500,
+    "phase16b1_discovery": 550,
+    "phase16b1_probe": 820,
+    "component": 5,
+    "pilot": 15,
+    "inventory": 15,
+    "resilience": 160,
+    "memory": 325
+  },
+  "development_hits": {},
+  "max_development_jaccard": 0.09091,
+  "within_or_generic": {
+    "shared_family": 396,
+    "shared_contract": 360,
+    "shared_template": 379,
+    "shared_pattern": 114,
+    "shared_edit": 60,
+    "shared_shape": 50
+  },
+  "old_calibration": {
+    "records": 600,
+    "hits": {
+      "contract": 0,
+      "edit": 0,
+      "exact": 0,
+      "family": 0,
+      "identifier": 0,
+      "pattern": 0,
+      "rule": 0,
+      "structural": 0,
+      "template": 0,
+      "wire": 0
+    },
+    "max_jaccard": 0.25,
+    "above_or_equal_80": 0
+  },
+  "fresh": {
+    "records": 576,
+    "hits": {
+      "contract": 0,
+      "edit": 0,
+      "exact": 0,
+      "family": 0,
+      "identifier": 0,
+      "pattern": 0,
+      "rule": 0,
+      "structural": 0,
+      "template": 0,
+      "wire": 0
+    },
+    "max_jaccard": 0.14285714285714285,
+    "above_or_equal_80": 0
+  },
+  "operation_keys": 40,
+  "memory_operations": 35,
+  "memory_overlap": 0
+}

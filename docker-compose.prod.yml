@@ -1,0 +1,144 @@
+name: scap-production
+x-postgres: &postgres pgvector/pgvector:pg16@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b
+x-runtime: &runtime
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: [/tmp]
+  logging:
+    driver: local
+    options: {max-size: 10m, max-file: "5"}
+x-api: &api
+  APP_ENV: production
+  SECRET_KEY: ${SCAP_SECRET:?set SCAP_SECRET}
+  UPSTREAM_ALLOWED_HOSTS: ${SCAP_HOSTS:?set SCAP_HOSTS}
+  CORS_ALLOW_ORIGINS: https://${SCAP_DOMAIN:?set SCAP_DOMAIN}
+  LLM_ENABLED: "false"
+  UPSTREAM_VERIFY_TLS: "true"
+x-health: &health
+  interval: 10s
+  timeout: 6s
+  retries: 10
+  start_period: 10s
+services:
+  db:
+    image: *postgres
+    environment:
+      POSTGRES_USER: scap_owner
+      POSTGRES_DB: scap
+      POSTGRES_PASSWORD: ${SCAP_OWNER_PASSWORD:?set SCAP_OWNER_PASSWORD}
+    restart: unless-stopped
+    networks: [database]
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "scap_owner", "-d", "scap"]
+
+  migrate:
+    <<: *runtime
+    restart: "no"
+    image: ${SCAP_API_IMAGE:-scap-backend:local}
+    networks: [database]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *api
+      DATABASE_URL: postgresql+asyncpg://scap_owner:${SCAP_OWNER_PASSWORD}@db/scap
+      DATABASE_URL_SYNC: postgresql://scap_owner:${SCAP_OWNER_PASSWORD}@db/scap
+      APP_PASSWORD: ${SCAP_APP_PASSWORD:?set SCAP_APP_PASSWORD}
+    command: ["python", "-m", "scripts.release"]
+
+  backend:
+    <<: *runtime
+    image: ${SCAP_API_IMAGE:-scap-backend:local}
+    build: {context: ./backend, dockerfile: Dockerfile.prod}
+    networks: [database, services]
+    environment:
+      <<: *api
+      DATABASE_URL: postgresql+asyncpg://scap_web:${SCAP_APP_PASSWORD}@db/scap
+      DATABASE_URL_SYNC: postgresql://scap_web:${SCAP_APP_PASSWORD}@db/scap
+      VERIFICATION_RULES:
+      LLM_ENABLED: ${SCAP_LLM_ENABLED:-false}
+      LLM_PROVIDER: ${SCAP_PROVIDER:-mock}
+      GEMINI_API_KEY: ${SCAP_GEMINI_KEY:-}
+      GROQ_API_KEY: ${SCAP_GROQ_KEY:-}
+      LLM_CALL_UPPER_BOUND_USD: ${SCAP_CALL_BOUND:-0.05}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health/ready', timeout=4)"]
+
+  frontend:
+    <<: *runtime
+    image: ${SCAP_UI_IMAGE:-scap-frontend:local}
+    build: {context: ./frontend, dockerfile: Dockerfile.prod}
+    networks: [services]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1))"]
+
+  edge:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    networks: [services]
+    ports:
+      - "${SCAP_BIND:-0.0.0.0}:${SCAP_HTTP_PORT:-80}:80"
+      - "${SCAP_BIND:-0.0.0.0}:${SCAP_HTTPS_PORT:-443}:443"
+    environment:
+      DOMAIN: ${SCAP_DOMAIN}
+      TLS_ISSUER: ${SCAP_TLS:?set ACME email or internal}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+    depends_on:
+      backend: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/ping"]
+
+  backup:
+    image: *postgres
+    restart: unless-stopped
+    networks: [database]
+    environment:
+      PGHOST: db
+      PGDATABASE: scap
+      PGUSER: scap_owner
+      PGPASSWORD: ${SCAP_OWNER_PASSWORD}
+      KEEP_DAYS: ${SCAP_KEEP_DAYS:-14}
+      INTERVAL_HOURS: ${SCAP_BACKUP_HOURS:-24}
+    volumes:
+      - ./deploy/database.sh:/database.sh:ro
+      - ${SCAP_BACKUPS:?set SCAP_BACKUPS}:/backups
+    entrypoint: ["bash", "/database.sh"]
+    command: ["schedule"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  monitor:
+    <<: *runtime
+    image: python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+    user: "10001:10001"
+    networks: [services]
+    volumes:
+      - ./deploy/monitor.py:/monitor.py:ro
+      - ${SCAP_BACKUPS}:/backups:ro
+    environment:
+      INTERVAL_HOURS: ${SCAP_BACKUP_HOURS:-24}
+      ALERT_WEBHOOK: ${SCAP_ALERT_WEBHOOK:-}
+    command: ["python", "-B", "/monitor.py"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:9090/health', timeout=4)"]
+
+networks:
+  database: {internal: true}
+  services: {}
+volumes:
+  database:
+  certificates:
+  config:

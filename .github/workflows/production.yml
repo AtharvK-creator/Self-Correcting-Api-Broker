@@ -1,0 +1,77 @@
+name: SCAP release checks
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish_images:
+        description: 'Publish tested images to GHCR for a manually selected version tag'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test operations
+        run: python3 -B -m unittest discover -s deploy
+      - name: Build release containers
+        run: |
+          docker build -f backend/Dockerfile.prod -t scap-backend:phase12 backend
+          docker build -f frontend/Dockerfile.prod -t scap-frontend:phase12 frontend
+      - name: Run regression suite with disposable PostgreSQL
+        run: |
+          docker compose -p ci -f docker-compose.test.yml up --wait -d db_test
+          docker run --rm --network ci_default -v "$PWD/backend:/app:ro" \
+            -e SCAP_SOAK=1 -e APP_ENV=testing -e SECRET_KEY=integration-test-secret-key-32-chars-ok -e LLM_PROVIDER=mock \
+            -e DATABASE_URL=postgresql+asyncpg://broker_test:test_password_integration@db_test:5432/broker_test \
+            -e DATABASE_URL_SYNC=postgresql://broker_test:test_password_integration@db_test:5432/broker_test \
+            scap-backend:phase12 sh -ec 'alembic upgrade head && python -m pytest -p no:cacheprovider -q tests tests_integration && python scripts/validate_v2_migration.py'
+      - name: Check HTTPS install, upgrade and disaster recovery
+        run: python3 -B deploy/drill.py
+      - name: Remove CI database
+        if: always()
+        run: docker compose -p ci -f docker-compose.test.yml down --volumes
+      - name: Package tested images for a release tag
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_images && startsWith(github.ref, 'refs/tags/v')
+        run: docker save scap-backend:phase12 scap-frontend:phase12 | gzip > release.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_images && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: tested-images
+          path: release.tar.gz
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_images && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-images
+      - name: Deliver the tested pair to GitHub Container Registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker load -i release.tar.gz
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for service in backend frontend; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}/$service:$GITHUB_SHA"
+            docker tag "scap-$service:phase12" "$image"
+            docker push "$image"
+            docker inspect --format '{{index .RepoDigests 0}}' "$image" >> "$GITHUB_STEP_SUMMARY"
+          done

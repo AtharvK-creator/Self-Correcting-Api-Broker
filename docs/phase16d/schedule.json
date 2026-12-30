@@ -1,0 +1,10 @@
+{
+  "precommit": "fb67851145de17b76470e2353729e55b6d1629a9",
+  "eligibility_sha256": "f28018ce8b95ec10a77af85a257796791978dbae42fac199e76bb8ae95a116c1",
+  "planned": 0,
+  "executed": 0,
+  "interrupted": 0,
+  "technical_reruns": 0,
+  "status": "closed_no_eligible_inputs",
+  "historical_data_substituted": false
+}

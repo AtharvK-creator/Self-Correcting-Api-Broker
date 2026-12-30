@@ -1,0 +1,6110 @@
+{
+  "status": "no observations",
+  "units": "n is denominator, null is unobserved",
+  "datasets": {
+    "tool_public": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    "tool_errors": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    "tau_airline": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    "tau_retail": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    "reserved_family": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    "reserved_version": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    "prior_final": {
+      "B0": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B1": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B2": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B3": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B4": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      },
+      "B5": {
+        "recovery": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "repair": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "retry": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "precision": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible_candidates": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "abstain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_abstention": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "unsafe": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "false_claim": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "duplicate": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "pending": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "uncertain": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "attempt_violation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "reuse": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "graph_exclusive": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "incorrect_transfer": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_1": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_5": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall_10": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "mrr": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "provider_invocation": {
+          "k": null,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "eligible": 0,
+        "recoverable": 0,
+        "successful_recoveries": null,
+        "upstream_calls": null,
+        "latency_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "cpu_seconds": null,
+        "peak_rss_kib": null
+      }
+    }
+  }
+}

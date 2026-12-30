@@ -20,3 +20,6 @@ def configure_logging(log_level: str = "INFO") -> None:
         logger_factory=structlog.PrintLoggerFactory(),
     )
     logging.basicConfig(level=level)
+    # HTTP client request logs can include query credentials.
+    for name in ("httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)

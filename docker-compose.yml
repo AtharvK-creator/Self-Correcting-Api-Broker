@@ -30,6 +30,10 @@ services:
       - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-in-prod}
       - APP_ENV=${APP_ENV:-development}
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LLM_CALL_UPPER_BOUND_USD
+      - LLM_COST_BUDGET_USD_PER_REQUEST=${LLM_COST_BUDGET_USD_PER_REQUEST:-0.05}
+      - LLM_ENABLED=${LLM_ENABLED:-true}
+      - VERIFICATION_RULES
       - LLM_PROVIDER=${LLM_PROVIDER:-mock}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - GROQ_API_KEY=${GROQ_API_KEY:-}
@@ -39,6 +43,13 @@ services:
       - MIN_EVIDENCE_COUNT=${MIN_EVIDENCE_COUNT:-2}
       - UPSTREAM_TIMEOUT_SECONDS=${UPSTREAM_TIMEOUT_SECONDS:-30}
       - UPSTREAM_MAX_REDIRECTS=${UPSTREAM_MAX_REDIRECTS:-3}
+      - APPROVAL_TTL_SECONDS=${APPROVAL_TTL_SECONDS:-1800}
+      - UPSTREAM_ALLOWED_HOSTS=${UPSTREAM_ALLOWED_HOSTS:-}
+      - REQUEST_MAX_BYTES=${REQUEST_MAX_BYTES:-1048576}
+      - UPSTREAM_MAX_BYTES=${UPSTREAM_MAX_BYTES:-4194304}
+      - DISPATCHES_PER_MINUTE=${DISPATCHES_PER_MINUTE:-100}
+      - RECOVERIES_PER_MINUTE=${RECOVERIES_PER_MINUTE:-50}
+      - MODEL_CALLS_PER_MINUTE=${MODEL_CALLS_PER_MINUTE:-10}
       - UPSTREAM_VERIFY_TLS=${UPSTREAM_VERIFY_TLS:-true}
       - CORS_ALLOW_ORIGINS=${CORS_ALLOW_ORIGINS:-http://localhost:3000}
     ports:
@@ -49,7 +60,30 @@ services:
     volumes:
       - ./backend:/app
     command: >
-      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+      sh -ec 'if [ "$${APP_ENV}" = production ]; then
+      exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log;
+      else alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload; fi'
+
+  embedding-worker:
+    profiles: ["embeddings"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: on-failure
+    environment:
+      - DATABASE_URL
+      - DATABASE_URL_SYNC
+      - SECRET_KEY
+      - APP_ENV
+      - UPSTREAM_ALLOWED_HOSTS
+      - CORS_ALLOW_ORIGINS
+      - LLM_ENABLED=false
+      - OPENBLAS_NUM_THREADS=1
+      - PYTHONHASHSEED=0
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "scripts.refresh_embeddings", "worker", "--application", "${SCAP_EMBEDDING_APP_ID:-}", "--environment", "${SCAP_EMBEDDING_ENV_ID:-}"]
 
   frontend:
     build:

@@ -50,3 +50,40 @@ pgdata/
 
 # TypeScript build artifacts
 *.tsbuildinfo
+
+# PostgreSQL disaster recovery snapshots
+*.dump
+scap-????????T??????Z-????????/
+.partial-????????/
+
+# Keep private captures, disposable stores and dataset imports local
+*.log
+*.sqlite
+*.sqlite3
+*.pgpass
+*.p12
+*.pfx
+/frontend/public/workshop-traces.json
+/launch_assets/
+/output/
+/demo/login
+*.jsonl
+*.npy
+*.npz
+*.parquet
+*.zip
+*.xlsx
+*.db
+*.html
+*.mp4
+*.tar.gz
+*.tar
+*.tsv
+*.csv
+*.pem
+*.p12
+*.crt
+*.bak
+/datasets/
+/backups/
+/backend/data/raw/

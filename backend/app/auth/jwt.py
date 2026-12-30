@@ -16,7 +16,7 @@ import structlog
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
-from passlib.context import CryptContext
+import bcrypt
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,7 +27,6 @@ from app.models.users import User
 
 logger = structlog.get_logger(__name__)
 
-_pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 _oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/token")
 
 ALGORITHM = "HS256"
@@ -46,11 +45,14 @@ class TokenData(BaseModel):
 
 
 def hash_password(password: str) -> str:
-    return _pwd_context.hash(password)
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return _pwd_context.verify(plain, hashed)
+    try:
+        return bcrypt.checkpw(plain.encode(), hashed.encode())
+    except ValueError:
+        return False
 
 
 def create_access_token(
@@ -79,14 +81,13 @@ async def get_current_user(
     )
     settings = get_settings()
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
+        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM], options={"require_exp": True})
         user_id: str = payload.get("sub")
-        if user_id is None:
-            raise credentials_exc
-    except JWTError:
+        uid = uuid.UUID(user_id)
+    except (JWTError, ValueError, TypeError, AttributeError):
         raise credentials_exc
 
-    user = await db.get(User, uuid.UUID(user_id))
+    user = await db.get(User, uid)
     if not user or not user.is_active:
         raise credentials_exc
     return user

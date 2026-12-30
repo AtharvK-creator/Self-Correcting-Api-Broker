@@ -77,7 +77,7 @@ def rank_candidates(
             else getattr(candidate, "action_type", "")
         )
         provenance = (
-            getattr(candidate, "source", PROVENANCE_DETERMINISTIC)
+            getattr(candidate, "provenance", None) or getattr(candidate, "source", PROVENANCE_DETERMINISTIC)
             if not isinstance(candidate, dict)
             else candidate.get("provenance", PROVENANCE_DETERMINISTIC)
         )
@@ -91,13 +91,16 @@ def rank_candidates(
         source_reliability = _PROVENANCE_RELIABILITY.get(provenance, 0.9)
 
         # Incorporate candidate's own confidence into provenance_quality
-        effective_provenance = provenance_quality * candidate_confidence * source_reliability
+        detail = candidate.get("source_detail") if isinstance(candidate, dict) else getattr(candidate, "source_detail", None)
+        evidence = (detail or {}).get("signals", {})
+        effective_provenance = evidence.get("provenance_quality",
+                                            provenance_quality * candidate_confidence * source_reliability)
 
         raw_score = (
-            weights["graph_similarity"] * graph_similarity
-            + weights["historical_success"] * historical_success_rate
-            + weights["schema_compatibility"] * schema_compatibility
-            + weights["failure_match"] * failure_match
+            weights["graph_similarity"] * evidence.get("graph_similarity", graph_similarity)
+            + weights["historical_success"] * evidence.get("historical_success", historical_success_rate)
+            + weights["schema_compatibility"] * evidence.get("schema_compatibility", schema_compatibility)
+            + weights["failure_match"] * evidence.get("failure_match", failure_match)
             + weights["provenance_quality"] * effective_provenance
             - risk_penalty
         )

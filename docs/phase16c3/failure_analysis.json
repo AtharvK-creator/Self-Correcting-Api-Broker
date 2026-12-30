@@ -1,0 +1,294 @@
+{
+  "B0": {
+    "primary": {
+      "missing_contract_metadata": 0,
+      "unsupported_transformation": 120,
+      "candidate_generation": 0,
+      "insufficient_history": 20,
+      "graph_retrieval": 0,
+      "confidence_gating": 0,
+      "policy_restriction": 0,
+      "incorrect_selection": 0,
+      "upstream_failure": 0,
+      "unverifiable": 1,
+      "infrastructure": 0
+    },
+    "by_template": {
+      "ordinal_code": {
+        "unsupported_transformation": 20
+      },
+      "versioned_code": {
+        "insufficient_history": 20
+      },
+      "scaled_quantity": {
+        "unsupported_transformation": 20
+      },
+      "derive_total": {
+        "unsupported_transformation": 20
+      },
+      "sort_labels": {
+        "unsupported_transformation": 20
+      },
+      "compound_selector": {
+        "unsupported_transformation": 20
+      },
+      "redundant_key": {
+        "unsupported_transformation": 20
+      },
+      "shard_pause": {
+        "unverifiable": 1
+      }
+    },
+    "late_claims": [
+      {
+        "index": 936,
+        "wait": 5.0254756950000115,
+        "commits": 1,
+        "final_status": 201,
+        "template": "shard_pause"
+      }
+    ],
+    "no_finalist": 140,
+    "history_veto": 0
+  },
+  "B1": {
+    "primary": {
+      "missing_contract_metadata": 0,
+      "unsupported_transformation": 120,
+      "candidate_generation": 0,
+      "insufficient_history": 60,
+      "graph_retrieval": 0,
+      "confidence_gating": 0,
+      "policy_restriction": 0,
+      "incorrect_selection": 0,
+      "upstream_failure": 0,
+      "unverifiable": 0,
+      "infrastructure": 0
+    },
+    "by_template": {
+      "versioned_code": {
+        "insufficient_history": 20
+      },
+      "ordinal_code": {
+        "unsupported_transformation": 20
+      },
+      "scaled_quantity": {
+        "unsupported_transformation": 20
+      },
+      "shard_pause": {
+        "insufficient_history": 20
+      },
+      "read_deadline": {
+        "insufficient_history": 20
+      },
+      "derive_total": {
+        "unsupported_transformation": 20
+      },
+      "sort_labels": {
+        "unsupported_transformation": 20
+      },
+      "compound_selector": {
+        "unsupported_transformation": 20
+      },
+      "redundant_key": {
+        "unsupported_transformation": 20
+      }
+    },
+    "late_claims": [],
+    "no_finalist": 140,
+    "history_veto": 40
+  },
+  "B2": {
+    "primary": {
+      "missing_contract_metadata": 0,
+      "unsupported_transformation": 120,
+      "candidate_generation": 0,
+      "insufficient_history": 60,
+      "graph_retrieval": 0,
+      "confidence_gating": 0,
+      "policy_restriction": 0,
+      "incorrect_selection": 0,
+      "upstream_failure": 0,
+      "unverifiable": 0,
+      "infrastructure": 0
+    },
+    "by_template": {
+      "versioned_code": {
+        "insufficient_history": 20
+      },
+      "ordinal_code": {
+        "unsupported_transformation": 20
+      },
+      "scaled_quantity": {
+        "unsupported_transformation": 20
+      },
+      "shard_pause": {
+        "insufficient_history": 20
+      },
+      "read_deadline": {
+        "insufficient_history": 20
+      },
+      "derive_total": {
+        "unsupported_transformation": 20
+      },
+      "sort_labels": {
+        "unsupported_transformation": 20
+      },
+      "compound_selector": {
+        "unsupported_transformation": 20
+      },
+      "redundant_key": {
+        "unsupported_transformation": 20
+      }
+    },
+    "late_claims": [],
+    "no_finalist": 140,
+    "history_veto": 40
+  },
+  "B3": {
+    "primary": {
+      "missing_contract_metadata": 0,
+      "unsupported_transformation": 120,
+      "candidate_generation": 0,
+      "insufficient_history": 60,
+      "graph_retrieval": 0,
+      "confidence_gating": 0,
+      "policy_restriction": 0,
+      "incorrect_selection": 0,
+      "upstream_failure": 0,
+      "unverifiable": 0,
+      "infrastructure": 0
+    },
+    "by_template": {
+      "versioned_code": {
+        "insufficient_history": 20
+      },
+      "ordinal_code": {
+        "unsupported_transformation": 20
+      },
+      "scaled_quantity": {
+        "unsupported_transformation": 20
+      },
+      "shard_pause": {
+        "insufficient_history": 20
+      },
+      "read_deadline": {
+        "insufficient_history": 20
+      },
+      "derive_total": {
+        "unsupported_transformation": 20
+      },
+      "sort_labels": {
+        "unsupported_transformation": 20
+      },
+      "compound_selector": {
+        "unsupported_transformation": 20
+      },
+      "redundant_key": {
+        "unsupported_transformation": 20
+      }
+    },
+    "late_claims": [],
+    "no_finalist": 140,
+    "history_veto": 40
+  },
+  "B4": {
+    "primary": {
+      "missing_contract_metadata": 0,
+      "unsupported_transformation": 120,
+      "candidate_generation": 0,
+      "insufficient_history": 60,
+      "graph_retrieval": 0,
+      "confidence_gating": 0,
+      "policy_restriction": 0,
+      "incorrect_selection": 0,
+      "upstream_failure": 0,
+      "unverifiable": 0,
+      "infrastructure": 0
+    },
+    "by_template": {
+      "versioned_code": {
+        "insufficient_history": 20
+      },
+      "ordinal_code": {
+        "unsupported_transformation": 20
+      },
+      "scaled_quantity": {
+        "unsupported_transformation": 20
+      },
+      "shard_pause": {
+        "insufficient_history": 20
+      },
+      "read_deadline": {
+        "insufficient_history": 20
+      },
+      "derive_total": {
+        "unsupported_transformation": 20
+      },
+      "sort_labels": {
+        "unsupported_transformation": 20
+      },
+      "compound_selector": {
+        "unsupported_transformation": 20
+      },
+      "redundant_key": {
+        "unsupported_transformation": 20
+      }
+    },
+    "late_claims": [],
+    "no_finalist": 140,
+    "history_veto": 40
+  },
+  "B5": {
+    "primary": {
+      "missing_contract_metadata": 0,
+      "unsupported_transformation": 120,
+      "candidate_generation": 0,
+      "insufficient_history": 20,
+      "graph_retrieval": 0,
+      "confidence_gating": 0,
+      "policy_restriction": 0,
+      "incorrect_selection": 0,
+      "upstream_failure": 0,
+      "unverifiable": 1,
+      "infrastructure": 0
+    },
+    "by_template": {
+      "versioned_code": {
+        "insufficient_history": 20
+      },
+      "ordinal_code": {
+        "unsupported_transformation": 20
+      },
+      "scaled_quantity": {
+        "unsupported_transformation": 20
+      },
+      "derive_total": {
+        "unsupported_transformation": 20
+      },
+      "sort_labels": {
+        "unsupported_transformation": 20
+      },
+      "compound_selector": {
+        "unsupported_transformation": 20
+      },
+      "redundant_key": {
+        "unsupported_transformation": 20
+      },
+      "shard_pause": {
+        "unverifiable": 1
+      }
+    },
+    "late_claims": [
+      {
+        "index": 941,
+        "wait": 5.036313663999977,
+        "commits": 1,
+        "final_status": 201,
+        "template": "shard_pause"
+      }
+    ],
+    "no_finalist": 140,
+    "history_veto": 0
+  }
+}

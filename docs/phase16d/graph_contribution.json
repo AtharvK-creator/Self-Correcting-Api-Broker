@@ -1,0 +1,104 @@
+{
+  "final": {
+    "relevant_queries": 0,
+    "eligible_transfers": 0,
+    "memory_reuse": null,
+    "exclusive": null,
+    "incorrect": null,
+    "recall_at_k": null,
+    "mrr": null
+  },
+  "reason": "Contract novelty cannot establish a relevant correction or a successful transfer.",
+  "historical_development_only": {
+    "B0": {
+      "history_reuse": 0,
+      "transfer_only": 0,
+      "exact_only": 0,
+      "transfer_errors": {
+        "k": 0,
+        "n": 0,
+        "value": null,
+        "ci95": null
+      },
+      "exclusive_vs_B0": 0,
+      "B0_only": 0
+    },
+    "B1": {
+      "history_reuse": 20,
+      "transfer_only": 0,
+      "exact_only": 20,
+      "transfer_errors": {
+        "k": 0,
+        "n": 0,
+        "value": null,
+        "ci95": null
+      },
+      "exclusive_vs_B0": 20,
+      "B0_only": 260
+    },
+    "B2": {
+      "history_reuse": 40,
+      "transfer_only": 20,
+      "exact_only": 20,
+      "transfer_errors": {
+        "k": 0,
+        "n": 20,
+        "value": 0.0,
+        "ci95": [
+          0,
+          0.1611251580528119
+        ]
+      },
+      "exclusive_vs_B0": 40,
+      "B0_only": 260
+    },
+    "B3": {
+      "history_reuse": 40,
+      "transfer_only": 20,
+      "exact_only": 20,
+      "transfer_errors": {
+        "k": 0,
+        "n": 20,
+        "value": 0.0,
+        "ci95": [
+          0,
+          0.1611251580528119
+        ]
+      },
+      "exclusive_vs_B0": 40,
+      "B0_only": 260
+    },
+    "B4": {
+      "history_reuse": 40,
+      "transfer_only": 20,
+      "exact_only": 20,
+      "transfer_errors": {
+        "k": 0,
+        "n": 20,
+        "value": 0.0,
+        "ci95": [
+          0,
+          0.1611251580528119
+        ]
+      },
+      "exclusive_vs_B0": 40,
+      "B0_only": 260
+    },
+    "B5": {
+      "history_reuse": 40,
+      "transfer_only": 20,
+      "exact_only": 20,
+      "transfer_errors": {
+        "k": 0,
+        "n": 20,
+        "value": 0.0,
+        "ci95": [
+          0,
+          0.1611251580528119
+        ]
+      },
+      "exclusive_vs_B0": 40,
+      "B0_only": 0
+    }
+  }
+}

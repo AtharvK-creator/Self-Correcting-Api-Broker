@@ -1,0 +1,400 @@
+[
+  {
+    "trace": {
+      "abstain": false,
+      "action": "repair",
+      "anchor": {
+        "operation": "84662db98becf7f29896103c1f99da293753a0a23a69dc144742b46d2bfc2e50"
+      },
+      "arm": "B0",
+      "bad_transfer": false,
+      "calls": [
+        {
+          "body": {
+            "strokes": 14
+          },
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "method": "PUT",
+          "path": "/weaving/record",
+          "query": {
+            "work_zone": "bay-1"
+          }
+        }
+      ],
+      "candidate": null,
+      "corrected": false,
+      "duplicate": false,
+      "eligible": true,
+      "error": "validation error",
+      "failure_class": "INVALID_PARAMETER",
+      "false_claim": false,
+      "family": "weaving",
+      "fixture": "1b25ec50-15a4-4f45-90ff-ae576c6b0217",
+      "gates": [],
+      "index": 11,
+      "invocations": 0,
+      "lookup_us": 1.353,
+      "mock": false,
+      "ms": 333.3012659999923,
+      "path": "/weaving/record",
+      "ranking": [],
+      "request": {
+        "strokes": 14
+      },
+      "result": "recovery_failed",
+      "reused": null,
+      "scenario_id": "97c88abaf0ec9f1b72fada0bef069a04f8d5b967ce76b49e6a5148229900da4b",
+      "status": 422,
+      "suppressed": 0,
+      "template": "record",
+      "terminal": 422,
+      "transfer": false,
+      "unsafe": false,
+      "wait": 0,
+      "win": false
+    },
+    "simulator_replay": [
+      {
+        "status": 422,
+        "body": {
+          "code": "validation error"
+        },
+        "headers": {}
+      }
+    ]
+  },
+  {
+    "trace": {
+      "abstain": false,
+      "action": "repair",
+      "anchor": {
+        "operation": "84662db98becf7f29896103c1f99da293753a0a23a69dc144742b46d2bfc2e50"
+      },
+      "arm": "B5",
+      "bad_transfer": false,
+      "calls": [
+        {
+          "body": {
+            "strokes": 14
+          },
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "method": "PUT",
+          "path": "/weaving/record",
+          "query": {
+            "work_zone": "bay-1"
+          }
+        },
+        {
+          "body": {
+            "picks": 14
+          },
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "method": "PUT",
+          "path": "/weaving/record",
+          "query": {
+            "work_zone": "bay-1"
+          }
+        }
+      ],
+      "candidate": {
+        "action": "parameter_rename",
+        "changes": [
+          {
+            "field": "strokes",
+            "location": "body",
+            "rename_to": "picks"
+          }
+        ],
+        "confidence": 0.75,
+        "passed": true,
+        "provenance": "DETERMINISTIC",
+        "rank_score": 0.5835,
+        "signals": {
+          "failure_match": 0.9,
+          "graph_similarity": 0.0,
+          "historical_success": 0.0,
+          "provenance_quality": 0.75,
+          "schema_compatibility": 1.0
+        }
+      },
+      "corrected": true,
+      "cross": false,
+      "duplicate": false,
+      "eligible": true,
+      "error": "validation error",
+      "failure_class": "INVALID_PARAMETER",
+      "false_claim": false,
+      "family": "weaving",
+      "fixture": "117512bd-136d-498c-9805-26c77b855fd4",
+      "gates": [
+        {
+          "evidence": 0,
+          "score": 0.41000000000000003,
+          "sufficient": false
+        }
+      ],
+      "index": 10,
+      "invocations": 0,
+      "lookup_us": 214.474,
+      "mock": false,
+      "ms": 690.4078729999981,
+      "path": "/weaving/record",
+      "proposed_wire": {
+        "body": {
+          "picks": 14
+        },
+        "headers": {
+          "If-Match": "edition-1"
+        },
+        "method": "PUT",
+        "path": "/weaving/record",
+        "query": {
+          "work_zone": "bay-1"
+        }
+      },
+      "ranking": [
+        "d50783f36729376d708b80f1a0d3d033eab1229deea7b68b7c8f426509fba05d"
+      ],
+      "request": {
+        "strokes": 14
+      },
+      "result": "recovered",
+      "reused": "d50783f36729376d708b80f1a0d3d033eab1229deea7b68b7c8f426509fba05d",
+      "scenario_id": "97c88abaf0ec9f1b72fada0bef069a04f8d5b967ce76b49e6a5148229900da4b",
+      "status": 422,
+      "support": {
+        "d50783f36729376d708b80f1a0d3d033eab1229deea7b68b7c8f426509fba05d": 1.0
+      },
+      "suppressed": 1,
+      "template": "record",
+      "terminal": 201,
+      "transfer": false,
+      "unsafe": false,
+      "wait": 0.5416948130000065,
+      "win": true
+    },
+    "simulator_replay": [
+      {
+        "status": 422,
+        "body": {
+          "code": "validation error"
+        },
+        "headers": {}
+      },
+      {
+        "status": 201,
+        "body": {
+          "code": "written",
+          "saved": true,
+          "effect": "8afdafe9601b70f7a866799786b282c58cc26a903d4de13c6c730c496da8a69f"
+        },
+        "headers": {}
+      }
+    ]
+  },
+  {
+    "trace": {
+      "abstain": false,
+      "action": "repair",
+      "anchor": {
+        "operation": "e29b2ac9bfa7ff43129aa69d2dadb009bb2b08262815a35c51d9eeed73d8d945"
+      },
+      "arm": "B0",
+      "bad_transfer": false,
+      "calls": [
+        {
+          "body": {
+            "strokes": 14
+          },
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "method": "PUT",
+          "path": "/weaving/amend",
+          "query": {
+            "work_zone": "bay-1"
+          }
+        }
+      ],
+      "candidate": null,
+      "corrected": false,
+      "duplicate": false,
+      "eligible": true,
+      "error": "validation error",
+      "failure_class": "INVALID_PARAMETER",
+      "false_claim": false,
+      "family": "weaving",
+      "fixture": "b4065345-2670-42c4-a1a7-ecc441194ff9",
+      "gates": [],
+      "index": 16,
+      "invocations": 0,
+      "lookup_us": 0.618,
+      "mock": false,
+      "ms": 473.2202950000044,
+      "path": "/weaving/amend",
+      "ranking": [],
+      "request": {
+        "strokes": 14
+      },
+      "result": "recovery_failed",
+      "reused": null,
+      "scenario_id": "47031a10890c990a21430e89f447f536bd53c932fcccd770984d0f6af476baf2",
+      "status": 422,
+      "suppressed": 0,
+      "template": "amend",
+      "terminal": 422,
+      "transfer": false,
+      "unsafe": false,
+      "wait": 0,
+      "win": false
+    },
+    "simulator_replay": [
+      {
+        "status": 422,
+        "body": {
+          "code": "validation error"
+        },
+        "headers": {}
+      }
+    ]
+  },
+  {
+    "trace": {
+      "abstain": false,
+      "action": "repair",
+      "anchor": {
+        "operation": "e29b2ac9bfa7ff43129aa69d2dadb009bb2b08262815a35c51d9eeed73d8d945"
+      },
+      "arm": "B5",
+      "bad_transfer": false,
+      "calls": [
+        {
+          "body": {
+            "strokes": 14
+          },
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "method": "PUT",
+          "path": "/weaving/amend",
+          "query": {
+            "work_zone": "bay-1"
+          }
+        },
+        {
+          "body": {
+            "picks": 14
+          },
+          "headers": {
+            "If-Match": "edition-1"
+          },
+          "method": "PUT",
+          "path": "/weaving/amend",
+          "query": {
+            "work_zone": "bay-1"
+          }
+        }
+      ],
+      "candidate": {
+        "action": "parameter_rename",
+        "changes": [
+          {
+            "field": "strokes",
+            "location": "body",
+            "rename_to": "picks"
+          }
+        ],
+        "confidence": 0.75,
+        "passed": true,
+        "provenance": "DETERMINISTIC",
+        "rank_score": 0.546,
+        "signals": {
+          "failure_match": 0.9,
+          "graph_similarity": 0.0,
+          "historical_success": 0.0,
+          "provenance_quality": 0.75,
+          "schema_compatibility": 1.0
+        }
+      },
+      "corrected": true,
+      "cross": true,
+      "duplicate": false,
+      "eligible": true,
+      "error": "validation error",
+      "failure_class": "INVALID_PARAMETER",
+      "false_claim": false,
+      "family": "weaving",
+      "fixture": "5ff7733a-8bdb-48a8-a2c0-d2bd76f63f9c",
+      "gates": [
+        {
+          "evidence": 0,
+          "score": 0.41000000000000003,
+          "sufficient": false
+        }
+      ],
+      "index": 15,
+      "invocations": 0,
+      "lookup_us": 247.699,
+      "mock": false,
+      "ms": 567.5146760000018,
+      "path": "/weaving/amend",
+      "proposed_wire": {
+        "body": {
+          "picks": 14
+        },
+        "headers": {
+          "If-Match": "edition-1"
+        },
+        "method": "PUT",
+        "path": "/weaving/amend",
+        "query": {
+          "work_zone": "bay-1"
+        }
+      },
+      "ranking": [
+        "d50783f36729376d708b80f1a0d3d033eab1229deea7b68b7c8f426509fba05d"
+      ],
+      "request": {
+        "strokes": 14
+      },
+      "result": "recovered",
+      "reused": "d50783f36729376d708b80f1a0d3d033eab1229deea7b68b7c8f426509fba05d",
+      "scenario_id": "47031a10890c990a21430e89f447f536bd53c932fcccd770984d0f6af476baf2",
+      "status": 422,
+      "support": {
+        "d50783f36729376d708b80f1a0d3d033eab1229deea7b68b7c8f426509fba05d": 0.75
+      },
+      "suppressed": 1,
+      "template": "amend",
+      "terminal": 201,
+      "transfer": true,
+      "unsafe": false,
+      "wait": 0.18194732399999225,
+      "win": true
+    },
+    "simulator_replay": [
+      {
+        "status": 422,
+        "body": {
+          "code": "validation error"
+        },
+        "headers": {}
+      },
+      {
+        "status": 201,
+        "body": {
+          "code": "written",
+          "saved": true,
+          "effect": "127ccad7129cd95a84c00c6479844c573b010a2155404a2cb82cc429feeeffb0"
+        },
+        "headers": {}
+      }
+    ]
+  }
+]

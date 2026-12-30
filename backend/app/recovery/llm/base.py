@@ -123,7 +123,7 @@ Your task is to suggest up to {max_candidates} correction candidates to fix the 
 - Failure class: {failure_context.get('failure_class', 'UNKNOWN')}
 - HTTP status: {failure_context.get('http_status', 'N/A')}
 - Schema signature: {failure_context.get('schema_signature', 'N/A')}
-- Error summary: {_safe_json_dump(failure_context.get('error_summary', {{}}))}
+- Error summary: {_safe_json_dump(failure_context.get('error_summary', {}))}
 {schema_section}{neighborhood_section}
 
 ## Instructions
@@ -146,7 +146,7 @@ Return a JSON object with this exact structure:
 - action_type must be one of: parameter_rename, remove_optional_field, retry_after,
   schema_field_mapping, add_missing_optional_field, normalize_field_type
 - confidence must be a float between 0.0 and 1.0
-- Respond with ONLY the JSON object, no explanation text
+- Respond with ONLY compact JSON without extra whitespace or explanation text
 """
 
 

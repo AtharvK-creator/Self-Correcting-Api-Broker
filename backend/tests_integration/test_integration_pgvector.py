@@ -71,6 +71,7 @@ async def test_vector_type_operations(db):
 async def test_all_tables_exist(db):
     """All ORM tables must exist after alembic upgrade head."""
     expected_tables = [
+        "applications", "environments", "failure_patterns", "api_spec_imports",
         "users", "apis", "api_endpoints", "api_versions", "api_parameters",
         "request_events", "failure_events",
         "graph_nodes", "graph_edges", "embedding_records",
@@ -107,12 +108,14 @@ async def test_embedding_records_vector_column(db):
 async def test_graph_node_insert_and_embedding(db):
     """Insert a graph node and verify embedding pipeline stores a vector."""
     from app.models.graph import GraphNode
+    from app.failures.patterns import DEFAULT_SCOPE
     from app.embeddings.pipeline import EmbeddingPipeline, EMBEDDING_DIM
 
     # Insert test nodes
     node_ids = []
     for i in range(5):
         node = GraphNode(
+            **DEFAULT_SCOPE,
             node_type="REQUEST_CONTEXT",
             external_id=f"integration-test-node-{i}-{uuid.uuid4().hex[:6]}",
             label=f"test-node-{i}",
@@ -128,7 +131,7 @@ async def test_graph_node_insert_and_embedding(db):
         edge = GraphEdge(
             source_node_id=node_ids[i],
             target_node_id=node_ids[i + 1],
-            edge_type="PRODUCES_ERROR",
+            edge_type="PRODUCES_ERROR", verification_status="OBSERVED",
             weight=1.0,
         )
         db.add(edge)
@@ -165,15 +168,15 @@ async def test_vector_similarity_search(db):
     vector_str = f"[{','.join(str(float(v)) for v in test_vector)}]"
 
     await db.execute(text(f"""
-        INSERT INTO graph_nodes (id, node_type, external_id, label, attributes)
-        VALUES ('{test_node_id}', 'REQUEST_CONTEXT', 'search-test-{uuid.uuid4().hex[:6]}',
+        INSERT INTO graph_nodes (id, application_id, environment_id, node_type, external_id, label, attributes)
+        VALUES ('{test_node_id}', '{uuid.UUID(int=1)}', '{uuid.UUID(int=3)}', 'REQUEST_CONTEXT', 'search-test-{uuid.uuid4().hex[:6]}',
                 'search-test', '{{}}')
         ON CONFLICT DO NOTHING
     """))
     await db.execute(text(f"""
-        INSERT INTO embedding_records (id, graph_node_id, model_name, model_version, dimension, embedding)
-        VALUES ('{uuid.uuid4()}', '{test_node_id}', 'node2vec', 'v1.0', {EMBEDDING_DIM},
-                '{vector_str}')
+        INSERT INTO embedding_records (id, application_id, graph_node_id, model_name, model_version, dimension, embedding, source_revision, space_id)
+        VALUES ('{uuid.uuid4()}', '{uuid.UUID(int=1)}', '{test_node_id}', 'node2vec', 'v1.0', {EMBEDDING_DIM},
+                '{vector_str}', 0, '{uuid.UUID(int=0)}')
         ON CONFLICT (graph_node_id, model_name, model_version) DO NOTHING
     """))
     await db.flush()

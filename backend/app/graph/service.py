@@ -18,6 +18,8 @@ from typing import Any
 import networkx as nx
 import structlog
 from sqlalchemy import select
+from app.graph.traversal import MAX_EDGES, portable_slice, postgres_slice
+from app.failures.patterns import DEFAULT_SCOPE, check_endpoints
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.context.builder import FailureContext
@@ -39,7 +41,8 @@ class GraphService:
     6. Link REQUEST_CONTEXT → ERROR_SIGNATURE (PRODUCES_ERROR)
     """
 
-    def __init__(self, db: AsyncSession):
+    def __init__(self, db: AsyncSession, scope=None):
+        self.scope = scope or DEFAULT_SCOPE
         self.db = db
 
     # ── Node upsert ───────────────────────────────────────────────────────────
@@ -57,7 +60,7 @@ class GraphService:
             raise ValueError(f"Unknown node type: {node_type!r}")
 
         result = await self.db.execute(
-            select(GraphNode).where(
+            select(GraphNode).filter_by(**self.scope).where(
                 GraphNode.node_type == node_type,
                 GraphNode.external_id == external_id,
             )
@@ -66,6 +69,7 @@ class GraphService:
 
         if node is None:
             node = GraphNode(
+                **self.scope,
                 node_type=node_type,
                 external_id=external_id,
                 label=label,
@@ -92,11 +96,14 @@ class GraphService:
         attributes: dict[str, Any] | None = None,
     ) -> GraphEdge:
         """Retrieve existing edge or create it."""
+        await self.db.run_sync(check_endpoints, self.scope, source_node_id, target_node_id)
+        if edge_type in ("MERGED_INTO", "SPLIT_FROM"):
+            raise ValueError("Use the audited pattern lifecycle service")
         if edge_type not in EDGE_TYPES:
             raise ValueError(f"Unknown edge type: {edge_type!r}")
 
         result = await self.db.execute(
-            select(GraphEdge).where(
+            select(GraphEdge).filter_by(**self.scope).where(
                 GraphEdge.source_node_id == source_node_id,
                 GraphEdge.target_node_id == target_node_id,
                 GraphEdge.edge_type == edge_type,
@@ -106,6 +113,7 @@ class GraphService:
 
         if edge is None:
             edge = GraphEdge(
+                **self.scope,
                 source_node_id=source_node_id,
                 target_node_id=target_node_id,
                 edge_type=edge_type,
@@ -230,64 +238,33 @@ class GraphService:
 
     # ── Neighborhood retrieval ────────────────────────────────────────────────
 
-    async def get_neighborhood(
-        self,
-        *,
-        context_node_id: uuid.UUID,
-        max_depth: int = 2,
-        max_nodes: int = 50,
-    ) -> nx.DiGraph:
-        """
-        Retrieve the graph neighborhood around a context node (FEAT-011).
+    async def neighborhood(self, context_node_id: uuid.UUID, *, max_depth=2,
+                           max_frontier=25, max_nodes=50, max_edges=MAX_EDGES, after=None):
+        """Return a bounded, serializable slice. Internal DAG tests allow depth four."""
+        reader = postgres_slice if self.db.get_bind().dialect.name == "postgresql" else portable_slice
+        return await reader(self.db, self.scope, context_node_id, max(0, min(max_depth, 4)),
+                            max(1, min(max_frontier, 50)), max(1, min(max_nodes, 250)),
+                            max(1, min(max_edges, MAX_EDGES)), after)
 
-        Returns a NetworkX DiGraph for in-process analysis.
-        NetworkX is analytical only — results are not persisted to NX.
-        """
-        visited: set[uuid.UUID] = set()
-        queue: list[tuple[uuid.UUID, int]] = [(context_node_id, 0)]
-        G = nx.DiGraph()
+    async def get_neighborhood(self, *, context_node_id: uuid.UUID, max_depth: int = 2,
+                               max_nodes: int = 50, max_frontier: int = 25,
+                               max_edges: int = MAX_EDGES) -> nx.DiGraph:
+        """NetworkX adapter for existing callers. The REST slice retains parallel edges."""
+        result = await self.neighborhood(context_node_id, max_depth=max_depth, max_nodes=max_nodes,
+                                         max_frontier=max_frontier, max_edges=max_edges)
+        return self._as_graph(result)
 
-        while queue:
-            node_id, depth = queue.pop(0)
-            if node_id in visited or depth > max_depth:
-                continue
-            visited.add(node_id)
-
-            node = await self.db.get(GraphNode, node_id)
-            if not node:
-                continue
-
-            G.add_node(
-                str(node.id),
-                node_type=node.node_type,
-                label=node.label,
-                external_id=node.external_id,
-            )
-
-            if len(visited) >= max_nodes:
-                break
-
-            # Outgoing edges
-            out_result = await self.db.execute(
-                select(GraphEdge).where(GraphEdge.source_node_id == node_id)
-            )
-            for edge in out_result.scalars().all():
-                G.add_edge(
-                    str(node.id),
-                    str(edge.target_node_id),
-                    edge_type=edge.edge_type,
-                    weight=edge.weight,
-                )
-                if edge.target_node_id not in visited:
-                    queue.append((edge.target_node_id, depth + 1))
-
-        logger.debug(
-            "graph_neighborhood_retrieved",
-            context_node_id=str(context_node_id),
-            nodes=G.number_of_nodes(),
-            edges=G.number_of_edges(),
-        )
-        return G
+    @staticmethod
+    def _as_graph(result):
+        graph = nx.DiGraph()
+        for n in result["nodes"]:
+            graph.add_node(n["id"], node_type=n["type"], external_id=n["external_id"],
+                           label=n["label"], depth=n["depth"])
+        for edge in result["edges"]:
+            graph.add_edge(edge["source"], edge["target"], edge_type=edge["edge_type"],
+                           weight=edge["weight"], evidence_count=edge["evidence_count"])
+        graph.graph.update({k: v for k, v in result.items() if k not in ("nodes", "edges")})
+        return graph
 
     async def get_similar_contexts(
         self,
@@ -302,7 +279,7 @@ class GraphService:
         """
         # Exact signature match first
         exact_result = await self.db.execute(
-            select(GraphNode).where(
+            select(GraphNode).filter_by(**self.scope).where(
                 GraphNode.node_type == "REQUEST_CONTEXT",
                 GraphNode.external_id == context.context_signature,
             )
@@ -311,7 +288,7 @@ class GraphService:
 
         # Same failure class match
         same_class_result = await self.db.execute(
-            select(GraphNode).where(
+            select(GraphNode).filter_by(**self.scope).where(
                 GraphNode.node_type == "REQUEST_CONTEXT",
                 GraphNode.attributes["failure_class"].as_string() == context.failure_class,
             ).limit(limit)

@@ -3,11 +3,19 @@
  * Interactive request runner: send API requests through the self-correcting broker.
  */
 'use client';
+import {useAccess,Panel} from '../ops';
+import Reviews from './Reviews';
+import Link from 'next/link';
+import { scopedFetch } from '@/lib/api';
+
 
 import { useEffect, useState } from 'react';
 import { api, Api } from '@/lib/api';
 
+const methods=['GET','POST','PUT','DELETE','PATCH','HEAD','OPTIONS'];
 export default function BrokerConsolePage() {
+  const {write,review}=useAccess();
+  const [query,setQuery]=useState('{}');
   const [apis, setApis] = useState<Api[]>([]);
   const [selectedApiId, setSelectedApiId] = useState('');
   const [endpointPath, setEndpointPath] = useState('/v1/test');
@@ -16,16 +24,28 @@ export default function BrokerConsolePage() {
   const [bodyJson, setBodyJson] = useState('{\n  "customerId": "12345"\n}');
   const [recoveryMode, setRecoveryMode] = useState('auto');
 
+  const [approval, setApproval] = useState('');
+  const [correlation, setCorrelation] = useState('');
   const [executing, setExecuting] = useState(false);
-  const [response, setResponse] = useState<any | null>(null);
+  const [response, setResponse] = useState<{status:string;http_status?:number;correlation_id:string;attempt_count:number;recovery_id?:string} | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if(!write) return;
     api.apis.list().then(data => {
       setApis(data);
-      if (data.length > 0) setSelectedApiId(data[0].id);
-    }).catch(() => {});
-  }, []);
+      const q=new URLSearchParams(location.search);
+      const found=data.find(a=>a.id===q.get('api'));
+      setSelectedApiId(found?.id||data[0]?.id||'');
+      if(!data.length) setError('Register or enable an API first.');
+      setApproval(q.get('approval')||'');
+      const endpoint=q.get('endpoint')||'';
+      const verb=q.get('method')||'';
+      if(found && /^\/(?!\/)/.test(endpoint) && methods.includes(verb)){
+        setEndpointPath(endpoint);setMethod(verb);setBodyJson('{}');
+      }
+    }).catch(() => setError('Could not load APIs.'));
+  }, [write]);
 
   async function handleExecute(e: React.FormEvent) {
     e.preventDefault();
@@ -33,21 +53,30 @@ export default function BrokerConsolePage() {
     setError(null);
     setResponse(null);
 
+    if(/[{}]/.test(endpointPath)){
+      setError('Fill in the endpoint path parameters.');setExecuting(false);return;
+    }
+    let parsedQuery={};
     let parsedHeaders = {};
     let parsedBody = null;
 
     try {
       if (headersJson.trim()) parsedHeaders = JSON.parse(headersJson);
-      if (bodyJson.trim() && method !== 'GET') parsedBody = JSON.parse(bodyJson);
+      parsedQuery=JSON.parse(query.trim()||'{}');
+      if (bodyJson.trim() && !['GET','HEAD'].includes(method)) parsedBody = JSON.parse(bodyJson);
+      if([parsedHeaders,parsedQuery,parsedBody??{}].some(v=>!v||Array.isArray(v)||typeof v!=='object')
+        || Object.values(parsedHeaders).some(v=>typeof v!=='string')) throw Error();
     } catch (err) {
-      setError('Invalid JSON in headers or body');
+      setError('Use JSON objects for headers, query and body. Header values must be strings.');
       setExecuting(false);
       return;
     }
 
     try {
-      const correlationId = crypto.randomUUID();
-      const res = await fetch('http://localhost:8000/api/v1/broker/execute', {
+      const correlationId = correlation || crypto.randomUUID();
+      setCorrelation(correlationId);
+      const target = approval ? '/api/v1/approvals/' + encodeURIComponent(approval) + '/execute' : '/api/v1/broker/execute';
+      const res = await scopedFetch(target, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -58,14 +87,17 @@ export default function BrokerConsolePage() {
           endpoint_path: endpointPath,
           method,
           headers: parsedHeaders,
-          query_params: {},
+          query_params: parsedQuery,
           body: parsedBody,
           recovery_mode: recoveryMode,
         }),
       });
 
       const data = await res.json();
-      setResponse(data);
+      if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Request rejected. Check the request fields.');
+      if (data.status === 'approval_required') setApproval(data.approval_id);
+      const {status,http_status,correlation_id,attempt_count,recovery_id}=data;
+      setResponse({status,http_status,correlation_id,attempt_count,recovery_id});
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Execution failed');
     } finally {
@@ -73,6 +105,7 @@ export default function BrokerConsolePage() {
     }
   }
 
+  if(!write) return <Panel title="Broker">Developer access required.</Panel>;
   return (
     <div style={{ minHeight: '100vh', background: '#0f1117', color: '#e2e8f0', fontFamily: "'Inter', system-ui, sans-serif" }}>
       <header style={{
@@ -84,7 +117,7 @@ export default function BrokerConsolePage() {
         background: 'rgba(15,17,23,0.95)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <a href="/dashboard" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700 }}>⚡ API Broker</a>
+          <Link href="/dashboard" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700 }}>API Broker</Link>
           <span style={{ color: '#475569' }}>/</span>
           <span style={{ fontWeight: 600, color: '#f1f5f9' }}>Broker Console</span>
         </div>
@@ -94,8 +127,8 @@ export default function BrokerConsolePage() {
         <h1 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem', color: '#f1f5f9' }}>
           Interactive Broker Console
         </h1>
-        <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '2rem' }}>
-          Execute API requests through the Self-Correcting Broker pipeline. Failures are automatically classified, graph-analyzed, and recovered.
+        <p style={{ color: '#a2b4cf', fontSize: '0.9rem', marginBottom: '2rem' }}>
+          Send one request. The broker can attempt one policy-approved correction when evidence permits.
         </p>
 
         <form onSubmit={handleExecute} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
@@ -122,13 +155,13 @@ export default function BrokerConsolePage() {
                 onChange={e => setMethod(e.target.value)}
                 style={{ padding: '0.6rem', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#6366f1', fontWeight: 700 }}
               >
-                {['GET', 'POST', 'PUT', 'DELETE', 'PATCH'].map(m => (
+                {methods.map(m => (
                   <option key={m} value={m}>{m}</option>
                 ))}
               </select>
               <input
                 type="text"
-                value={endpointPath}
+                aria-label="Endpoint path" value={endpointPath}
                 onChange={e => setEndpointPath(e.target.value)}
                 placeholder="/v1/endpoint"
                 style={{ flex: 1, padding: '0.6rem', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#fff', fontFamily: 'monospace' }}
@@ -158,14 +191,30 @@ export default function BrokerConsolePage() {
               />
             </div>
 
+            <label>Headers (JSON)
+              <textarea style={{display:'block',width:'100%'}} rows={3} value={headersJson} onChange={e=>setHeadersJson(e.target.value)}/>
+            </label>
+            <label>Query parameters (JSON)
+              <textarea style={{display:'block',width:'100%'}} rows={2} value={query} onChange={e=>setQuery(e.target.value)}/>
+            </label>
+            <label>Approval ID for a reviewed retry
+              <input style={{display: 'block', width: '100%', padding: 8}} value={approval}
+                placeholder="Leave blank for an original request" disabled={executing || !!correlation}
+                onChange={e => setApproval(e.target.value.trim())} />
+            </label>
+            {correlation && <small>Request reference {correlation}. Keep this reference if the result is uncertain.</small>}
+            {approval && <small>Use the original request fields. Only the approved correction will be sent.</small>}
             <button
               type="submit"
-              disabled={executing || !selectedApiId}
+              disabled={executing || !selectedApiId || (!!response && response.status !== "approval_required")}
               style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
             >
-              {executing ? 'Executing Request & Recovery…' : '⚡ Execute Through Broker'}
+              {executing ? 'Sending...' : approval ? 'Send approved correction' : 'Execute through broker'}
             </button>
 
+            {(correlation || approval) && <button type="button" disabled={executing} onClick={() => {
+              setApproval(''); setCorrelation(''); setResponse(null); setError(null);
+            }}>Start a separate request</button>}
             {error && <div style={{ color: '#fca5a5', fontSize: '0.85rem' }}>{error}</div>}
           </div>
 
@@ -174,7 +223,7 @@ export default function BrokerConsolePage() {
             <h2 style={{ fontSize: '1rem', fontWeight: 600, color: '#f1f5f9', marginBottom: '1rem' }}>Broker Response</h2>
 
             {!response && !executing && (
-              <div style={{ color: '#64748b', textAlign: 'center', padding: '4rem 0' }}>
+              <div style={{ color: '#a2b4cf', textAlign: 'center', padding: '4rem 0' }}>
                 Fill out the configuration and click Execute to see the broker result.
               </div>
             )}
@@ -189,8 +238,8 @@ export default function BrokerConsolePage() {
               <div>
                 <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
                   <span style={{
-                    background: response.status === 'success' ? '#22c55e22' : response.status === 'recovered' ? '#6366f122' : '#ef444422',
-                    color: response.status === 'success' ? '#4ade80' : response.status === 'recovered' ? '#818cf8' : '#fca5a5',
+                    background: ['accepted', 'approval_required'].includes(response.status) ? '#eab30822' : response.status === 'success' ? '#22c55e22' : response.status === 'recovered' ? '#6366f122' : '#ef444422',
+                    color: ['accepted', 'approval_required'].includes(response.status) ? '#facc15' : response.status === 'success' ? '#4ade80' : response.status === 'recovered' ? '#818cf8' : '#fca5a5',
                     padding: '0.25rem 0.75rem',
                     borderRadius: '9999px',
                     fontWeight: 700,
@@ -206,12 +255,15 @@ export default function BrokerConsolePage() {
                 </div>
 
                 <pre style={{ background: '#0f172a', padding: '1rem', borderRadius: '8px', color: '#e2e8f0', overflowX: 'auto', fontSize: '0.85rem' }}>
-                  {JSON.stringify(response, null, 2)}
+                  Correlation {response.correlation_id} / Attempts {response.attempt_count}
+                  {response.recovery_id && <Link href={'/recovery/'+response.recovery_id}> View recovery</Link>}
+                  {response.correlation_id && <Link href={'/audit?correlation='+response.correlation_id}> View audit</Link>}
                 </pre>
               </div>
             )}
           </div>
         </form>
+        {review && <Reviews />}
       </main>
     </div>
   );

@@ -1,0 +1,32 @@
+{
+    admin off
+    auto_https disable_redirects
+}
+
+:8081 {
+    respond /ping "ok" 200
+}
+
+http://{$DOMAIN} {
+    redir https://{$DOMAIN}{uri} permanent
+}
+
+https://{$DOMAIN} {
+    tls {$TLS_ISSUER}
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        X-Frame-Options DENY
+        -Server
+    }
+    @api path /api/* /health /health/ready
+    handle @api {
+        reverse_proxy backend:8000 {
+            header_up X-Forwarded-For {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

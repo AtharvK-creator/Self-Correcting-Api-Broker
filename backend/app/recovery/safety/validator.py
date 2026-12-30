@@ -36,11 +36,17 @@ _SAFE_ACTION_TYPES = frozenset(
         "schema_field_mapping",
         "add_missing_optional_field",
         "normalize_field_type",
+        "contract_transform",
     }
 )
 
 # Methods that are inherently idempotent
 _IDEMPOTENT_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "PUT", "DELETE"})
+
+
+def replay_safe(method, endpoint_idempotent=False):
+    return method.upper() in _IDEMPOTENT_METHODS or endpoint_idempotent is True
+
 
 # Keys that indicate secrets in candidate changes
 _SECRET_CHANGE_KEYS = frozenset(
@@ -175,8 +181,7 @@ class SafetyValidator:
 
         # ── Check 6: Idempotency for AUTO_ELIGIBLE ────────────────────────────
         if policy_decision.is_auto_eligible:
-            method_idempotent = method.upper() in _IDEMPOTENT_METHODS
-            if not method_idempotent and not is_idempotent:
+            if not replay_safe(method, is_idempotent):
                 checks.append({
                     "check": "idempotency",
                     "passed": False,
@@ -185,7 +190,7 @@ class SafetyValidator:
                 return SafetyResult(
                     passed=False,
                     checks=checks,
-                    rejection_reason=f"AUTO_ELIGIBLE requires idempotent method or explicit idempotency key; {method} is not inherently idempotent",
+                    rejection_reason=f"AUTO_ELIGIBLE requires idempotent method or explicit endpoint idempotence; {method} is not inherently idempotent",
                 )
         checks.append({"check": "idempotency", "passed": True})
 

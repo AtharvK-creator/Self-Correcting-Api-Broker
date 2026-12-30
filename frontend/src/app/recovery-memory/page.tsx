@@ -3,36 +3,21 @@
  * Displays validated recovery memory cases and maturity progression.
  */
 'use client';
+import Link from 'next/link';
 
-import { useEffect, useState } from 'react';
-import { api, RecoveryCase } from '@/lib/api';
+
+import { useState } from 'react';
+import {Pages,useResource} from '../ops';
+import { RecoveryCase } from '@/lib/api';
 
 export default function RecoveryMemoryPage() {
-  const [cases, setCases] = useState<RecoveryCase[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [maturityFilter, setMaturityFilter] = useState<string>('');
-
-  async function loadMemory() {
-    setLoading(true);
-    try {
-      const data = await api.memory.list({
-        maturity: maturityFilter || undefined,
-        limit: 50,
-      });
-      setCases(data);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to load recovery memory');
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    loadMemory();
-  }, [maturityFilter]);
+  const [offset,setOffset]=useState(0);
+  const [maturityFilter,setMaturityFilter]=useState('');
+  const {data:cases=[],state}=useResource<RecoveryCase[]>('recovery-memory?limit=50&offset='+offset+
+    (maturityFilter?'&maturity='+encodeURIComponent(maturityFilter):''));
 
   const maturityColors: Record<string, { bg: string; text: string }> = {
+    DEPRECATED: { bg: '#ef444422', text: '#fca5a5' },
     PROPOSED: { bg: '#6366f122', text: '#818cf8' },
     VALIDATED: { bg: '#3b82f622', text: '#60a5fa' },
     ESTABLISHED: { bg: '#22c55e22', text: '#4ade80' },
@@ -50,7 +35,7 @@ export default function RecoveryMemoryPage() {
         background: 'rgba(15,17,23,0.95)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <a href="/dashboard" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700 }}>⚡ API Broker</a>
+          <Link href="/dashboard" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700 }}>⚡ API Broker</Link>
           <span style={{ color: '#475569' }}>/</span>
           <span style={{ fontWeight: 600, color: '#f1f5f9' }}>Recovery Memory</span>
         </div>
@@ -70,21 +55,18 @@ export default function RecoveryMemoryPage() {
           {/* Filter */}
           <select
             value={maturityFilter}
-            onChange={e => setMaturityFilter(e.target.value)}
+            onChange={e => {setOffset(0);setMaturityFilter(e.target.value);}}
             style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '6px', color: '#fff', padding: '0.5rem 1rem', fontSize: '0.85rem' }}
           >
             <option value="">All Maturities</option>
             <option value="PROPOSED">PROPOSED (LLM source)</option>
             <option value="VALIDATED">VALIDATED (Confirmed reuse)</option>
+            <option value="DEPRECATED">DEPRECATED (Retired)</option>
             <option value="ESTABLISHED">ESTABLISHED (High confidence)</option>
           </select>
         </div>
 
-        {loading ? (
-          <div style={{ color: '#64748b' }}>Loading memory cases…</div>
-        ) : error ? (
-          <div style={{ background: '#7f1d1d22', border: '1px solid #7f1d1d', color: '#fca5a5', padding: '1rem', borderRadius: '8px' }}>{error}</div>
-        ) : cases.length === 0 ? (
+        {state}{!state && cases.length === 0 ? (
           <div style={{ color: '#64748b', background: '#1e293b55', padding: '3rem', textAlign: 'center', borderRadius: '8px' }}>
             No recovery cases found for filter &quot;{maturityFilter || 'all'}&quot;.
           </div>
@@ -132,7 +114,7 @@ export default function RecoveryMemoryPage() {
                       wordBreak: 'break-all',
                       marginBottom: '1rem',
                     }}>
-                      {item.failure_signature}
+                      <Link href={"/recovery-memory/"+item.id}>{item.failure_signature}</Link> {item.graph_node_id && <Link href={"/graph?node="+item.graph_node_id}>Graph</Link>}
                     </div>
                   </div>
 
@@ -149,6 +131,7 @@ export default function RecoveryMemoryPage() {
             })}
           </div>
         )}
+      <div className="ops"><Pages offset={offset} set={setOffset} size={50} more={cases.length===50}/></div>
       </main>
     </div>
   );

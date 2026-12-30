@@ -15,6 +15,7 @@ from typing import Any
 
 import structlog
 from sqlalchemy import text
+from app.failures.patterns import DEFAULT_SCOPE
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.embeddings.pipeline import EMBEDDING_DIM
@@ -56,138 +57,61 @@ class SimilaritySearchService:
     extension installed. It will not work with SQLite.
     """
 
-    def __init__(self, db: AsyncSession):
+    def __init__(self, db: AsyncSession, scope=None):
+        self.scope = scope or DEFAULT_SCOPE
         self.db = db
 
-    async def search_by_vector(
-        self,
-        query_vector: list[float],
-        *,
-        node_type: str | None = None,
-        limit: int = 10,
-        min_similarity: float = 0.70,
-    ) -> list[VectorSearchResult]:
-        """
-        Find the top-k most similar nodes by cosine similarity.
+    async def search_by_vector(self, query_vector, *, node_type=None, limit=10, min_similarity=0.70,
+                               space_id=uuid.UUID(int=0)):
+        import math
+        if (len(query_vector) != EMBEDDING_DIM or not all(math.isfinite(v) for v in query_vector)
+                or not any(query_vector)):
+            raise ValueError("Expected a finite nonzero 128-dimensional vector")
+        return await self._nearest(node_type, limit, min_similarity, vector=str([float(v) for v in query_vector]),
+                                   space_id=space_id)
 
-        pgvector's <=> operator computes cosine distance (1 - cosine_similarity).
-        We filter to similarity >= min_similarity (distance <= 1 - min_similarity).
-        """
-        if len(query_vector) != EMBEDDING_DIM:
-            raise ValueError(
-                f"Query vector dimension {len(query_vector)} != expected {EMBEDDING_DIM}"
-            )
+    async def search_by_node_id(self, node_id, *, node_type=None, limit=10, min_similarity=0.70):
+        return await self._nearest(node_type, limit, min_similarity, node_id=node_id)
 
-        max_distance = 1.0 - min_similarity
-        vector_literal = f"[{','.join(str(float(v)) for v in query_vector)}]"
-
-        # Build query with optional node_type filter
-        if node_type:
-            sql = text("""
-                SELECT
-                    e.graph_node_id AS node_id,
-                    n.node_type,
-                    n.label,
-                    n.external_id,
-                    n.attributes,
-                    1 - (e.embedding <=> CAST(:query_vector AS vector)) AS cosine_similarity
-                FROM embedding_records e
-                JOIN graph_nodes n ON n.id = e.graph_node_id
-                WHERE n.node_type = :node_type
-                  AND (e.embedding <=> CAST(:query_vector AS vector)) <= :max_distance
-                ORDER BY e.embedding <=> CAST(:query_vector AS vector)
-                LIMIT :limit
-            """)
-            result = await self.db.execute(
-                sql,
-                {
-                    "query_vector": vector_literal,
-                    "node_type": node_type,
-                    "max_distance": max_distance,
-                    "limit": limit,
-                },
-            )
-        else:
-            sql = text("""
-                SELECT
-                    e.graph_node_id AS node_id,
-                    n.node_type,
-                    n.label,
-                    n.external_id,
-                    n.attributes,
-                    1 - (e.embedding <=> CAST(:query_vector AS vector)) AS cosine_similarity
-                FROM embedding_records e
-                JOIN graph_nodes n ON n.id = e.graph_node_id
-                WHERE (e.embedding <=> CAST(:query_vector AS vector)) <= :max_distance
-                ORDER BY e.embedding <=> CAST(:query_vector AS vector)
-                LIMIT :limit
-            """)
-            result = await self.db.execute(
-                sql,
-                {
-                    "query_vector": vector_literal,
-                    "max_distance": max_distance,
-                    "limit": limit,
-                },
-            )
-
-        rows = result.fetchall()
-        results = []
-        for row in rows:
-            results.append(VectorSearchResult(
-                node_id=row.node_id,
-                node_type=row.node_type,
-                label=row.label,
-                external_id=row.external_id,
-                cosine_similarity=float(row.cosine_similarity),
-                attributes=row.attributes or {},
-            ))
-
-        logger.debug(
-            "vector_search_complete",
-            results=len(results),
-            node_type=node_type,
-            min_similarity=min_similarity,
-        )
-        return results
-
-    async def search_by_node_id(
-        self,
-        node_id: uuid.UUID,
-        *,
-        node_type: str | None = None,
-        limit: int = 10,
-        min_similarity: float = 0.70,
-    ) -> list[VectorSearchResult]:
-        """
-        Find nodes similar to a given node by looking up its embedding first.
-
-        Returns similar nodes excluding the query node itself.
-        """
-        record = await self.db.execute(
-            text("SELECT embedding FROM embedding_records WHERE graph_node_id = :node_id"),
-            {"node_id": node_id},
-        )
-        row = record.fetchone()
-        if not row:
-            logger.warning("vector_search_no_embedding", node_id=str(node_id))
+    async def _nearest(self, node_type, limit, min_similarity, *, vector=None, space_id=None, node_id=None):
+        if not 1 <= limit <= 100 or not -1 <= min_similarity <= 1:
+            raise ValueError("Invalid similarity search bounds")
+        # Keep the deterministic broker working during a rolling upgrade from 0006.
+        if not await self.db.scalar(text("SELECT to_regclass('public.scap_embedding_status') IS NOT NULL")):
             return []
-
-        raw_vector = row[0]
-        # pgvector returns vector as string like '[0.1,0.2,...]' or as list
-        if isinstance(raw_vector, str):
-            query_vector = [float(x) for x in raw_vector.strip("[]").split(",")]
-        else:
-            query_vector = list(raw_vector)
-
-        results = await self.search_by_vector(
-            query_vector,
-            node_type=node_type,
-            limit=limit + 1,  # +1 to exclude self
-            min_similarity=min_similarity,
-        )
-        # Exclude the query node itself
-        return [r for r in results if r.node_id != node_id][:limit]
+        # One snapshot prevents the query vector changing generations between reads.
+        origin = ("SELECT embedding, space_id FROM fresh WHERE node_id=:node_id" if node_id else
+                  "SELECT CAST(:vector AS vector) AS embedding, CAST(:space_id AS uuid) AS space_id")
+        sql = text(f"""
+            WITH fresh AS NOT MATERIALIZED (
+                SELECT n.id AS node_id, n.node_type, n.label, n.external_id, n.attributes,
+                       e.embedding, e.space_id
+                FROM graph_nodes n JOIN embedding_records e
+                  ON e.graph_node_id=n.id AND e.application_id=n.application_id
+                WHERE n.application_id=:application_id AND n.environment_id=:environment_id
+                  AND e.model_name='node2vec' AND e.model_version='v1.0' AND e.dimension=128
+                  AND e.space_id IS NOT NULL AND e.source_revision=n.embedding_revision
+                  AND e.generated_at >= now() - interval '24 hours' AND e.embedding IS NOT NULL
+                  AND (n.node_type <> 'FAILURE_PATTERN' OR EXISTS (
+                    SELECT FROM failure_patterns p WHERE p.graph_node_id=n.id AND p.status='ACTIVE'
+                      AND p.application_id=n.application_id AND p.environment_id=n.environment_id))
+                  AND (n.node_type <> 'RECOVERY_CASE' OR EXISTS (
+                    SELECT FROM recovery_cases c WHERE c.graph_node_id=n.id
+                      AND c.application_id=n.application_id AND c.environment_id=n.environment_id
+                      AND c.maturity IN ('VALIDATED','ESTABLISHED')))
+            ), origin AS ({origin})
+            SELECT f.node_id, f.node_type, f.label, f.external_id, f.attributes,
+                   1 - (f.embedding <=> o.embedding) AS cosine_similarity
+            FROM fresh f JOIN origin o ON f.space_id=o.space_id
+            WHERE f.node_id IS DISTINCT FROM CAST(:node_id AS uuid)
+              AND (CAST(:kind AS text) IS NULL OR f.node_type=:kind)
+              AND (f.embedding <=> o.embedding) <= :distance
+            ORDER BY cosine_similarity DESC, f.node_id LIMIT :limit
+        """)
+        rows = await self.db.execute(sql, {**self.scope, "node_id": node_id, "vector": vector,
+                                         "space_id": space_id, "kind": node_type,
+                                         "distance": 1.0-min_similarity, "limit": limit})
+        return [VectorSearchResult(**dict(row._mapping)) for row in rows]
 
     async def find_similar_contexts(
         self,

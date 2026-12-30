@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info:
+  title: Orders demo
+  version: "1.0"
+servers:
+  - url: https://orders.example.org/v1
+paths:
+  /orders/{id}:
+    get:
+      summary: Read one order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: Order details
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        quantity: {type: integer}

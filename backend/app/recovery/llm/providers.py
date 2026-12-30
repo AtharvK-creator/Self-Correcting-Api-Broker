@@ -39,7 +39,7 @@ class GroqProvider(BaseLLMProvider):
         if self._client is None:
             try:
                 from groq import AsyncGroq
-                self._client = AsyncGroq(api_key=self._settings.groq_api_key)
+                self._client = AsyncGroq(api_key=self._settings.groq_api_key, max_retries=0)
             except ImportError:
                 raise RuntimeError("groq package not installed. Add 'groq' to requirements.txt.")
         return self._client
@@ -48,7 +48,7 @@ class GroqProvider(BaseLLMProvider):
         return "groq"
 
     def get_model_version(self) -> str:
-        return "llama-3.3-70b-versatile"
+        return "groq/compound-mini"
 
     async def generate_candidates(
         self,
@@ -68,14 +68,11 @@ class GroqProvider(BaseLLMProvider):
         start_ms = time.monotonic()
         try:
             client = self._get_client()
-            chat_completion = await client.chat.completions.create(
-                messages=[
-                    {"role": "system", "content": "You are an API correction specialist. Always respond with valid JSON."},
-                    {"role": "user", "content": prompt},
-                ],
+            chat_completion = await _call_groq(
+                client=client,
+                prompt=prompt,
                 model=self.get_model_version(),
                 max_tokens=self._settings.llm_max_tokens,
-                response_format={"type": "json_object"},
             )
             latency_ms = (time.monotonic() - start_ms) * 1000
             text = chat_completion.choices[0].message.content or ""
@@ -92,22 +89,40 @@ class GroqProvider(BaseLLMProvider):
             )
         except Exception as exc:
             latency_ms = (time.monotonic() - start_ms) * 1000
-            logger.error("llm_groq_error", correlation_id=str(correlation_id), error=str(exc))
+            logger.error("llm_groq_error", correlation_id=str(correlation_id), error=type(exc).__name__)
             return LLMInvocationResult(
                 candidates=[],
                 prompt_tokens=0,
                 completion_tokens=0,
                 latency_ms=latency_ms,
                 was_successful=False,
-                error=str(exc),
+                error=type(exc).__name__,
                 model_provider=self.get_provider_name(),
                 model_version=self.get_model_version(),
             )
 
 
+async def _call_groq(client: Any, prompt: str, model: str, max_tokens: int):
+    return await client.chat.completions.create(
+        messages=[
+            {"role": "system", "content": "You are an API correction specialist. Always respond with valid JSON."},
+            {"role": "user", "content": prompt},
+        ],
+        model=model,
+        max_tokens=max_tokens,
+        response_format={"type": "json_object"},
+    )
+
+
 def _parse_groq_candidates(text: str, model: str) -> list[LLMCandidate]:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.split("\n", 1)[-1]
+        if cleaned.endswith("```"):
+            cleaned = cleaned.rsplit("```", 1)[0]
+    cleaned = cleaned.strip()
     try:
-        data = json.loads(text)
+        data = json.loads(cleaned)
     except json.JSONDecodeError:
         return []
     raw_candidates = data.get("candidates", [])
@@ -194,6 +209,7 @@ def get_llm_provider(provider_name: str | None = None) -> BaseLLMProvider:
     name = provider_name or settings.llm_provider
 
     if name == "gemini":
+        from app.recovery.llm.gemini import GeminiProvider
         return GeminiProvider()
     elif name == "groq":
         return GroqProvider()
