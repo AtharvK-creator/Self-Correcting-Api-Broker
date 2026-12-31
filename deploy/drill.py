@@ -32,7 +32,14 @@ def exercise(root, name, password, archive=None):
         if not re.fullmatch(r"[a-z0-9-]+", tag):
             raise ValueError("Expected a local image tag")
         print(f"SCAP_API_IMAGE=scap-backend:{tag}\nSCAP_UI_IMAGE=scap-frontend:phase12", file=f)
+    # The backup image's default UID can differ from the owner of the bind
+    # mount. Cover scheduled, pre-upgrade and one-off backups in both projects.
     dc = partial(compose, env, name)
+    if os.name == "posix":
+        override = root / (name + ".yml")
+        override.write_text(json.dumps({"services": {"backup": {
+            "user": f"{os.getuid()}:{os.getgid()}"}}}))
+        dc = partial(dc, "-f", str(override))
     try:
         if archive:
             dc("up", "-d", "--wait", "db")
@@ -75,6 +82,11 @@ def exercise(root, name, password, archive=None):
                      capture=True)
         assert metrics.count('} 1') >= 5, metrics
         if not archive:
+            if os.name == "posix":
+                # Read the unmodified image identity without writing a backup.
+                default_uid = compose(env, name, "run", "--rm", "--no-deps", "--entrypoint",
+                                      "id", "backup", "-u", capture=True).strip()
+                print(f"Backup default UID {default_uid}, drill owner UID {os.getuid()}")
             # Fail only this drill's disposable DB and verify pool recovery without an API restart.
             dc("stop", "db")
             try:
@@ -106,12 +118,33 @@ def exercise(root, name, password, archive=None):
         dc("down", "--volumes")
 
 
-if __name__ == "__main__":
-    with tempfile.TemporaryDirectory(prefix="scap-drill-", ignore_cleanup_errors=True) as folder:
+def main():
+    with tempfile.TemporaryDirectory(prefix="scap-drill-") as folder:
         path = Path(folder)
         (path / "copies").mkdir(mode=0o755)
         name = "scap-drill-" + secrets.token_hex(6)
         password = secrets.token_hex(16)
         archive = exercise(path, name, password)
+        if os.name == "posix":
+            if not re.fullmatch(r"scap-[0-9]{8}T[0-9]{6}Z-[A-Za-z0-9]{8}", archive):
+                raise AssertionError("Unexpected drill archive name")
+            backup = path / "copies" / archive
+            for item in (backup, backup / "database.dump", backup / "SHA256SUMS"):
+                info = item.lstat()
+                if info.st_uid != os.getuid() or info.st_mode & 0o077:
+                    raise AssertionError("Expected private runner-owned backup")
+            print("Private backup directory, dump and checksum ownership verified")
         exercise(path, name + "-restore", password, archive)
         print("HTTPS, runtime permissions, upgrade, monitoring and restore passed")
+
+    # Only report success after TemporaryDirectory has removed the entire drill.
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        print("Disposable drill directory cleanup passed")
+    else:
+        raise AssertionError("Drill directory still exists")
+
+
+if __name__ == "__main__":
+    main()
