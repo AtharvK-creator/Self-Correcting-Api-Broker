@@ -32,7 +32,7 @@ from typing import Any
 
 import structlog
 import asyncio
-from app.broker import resilience
+from app.broker import resilience, evidence
 from app.broker.dispatch import available, dispatch_available
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -139,6 +139,7 @@ class RecoveryResult:
         upstream_attempt_count: int = 1,
         llm_invoked: bool = False,
         rejection_reason: str | None = None,
+        reconciliation_required: bool = False,
         approval_id: uuid.UUID | None = None,
     ):
         self.outcome = outcome
@@ -149,6 +150,7 @@ class RecoveryResult:
         self.upstream_attempt_count = upstream_attempt_count
         self.llm_invoked = llm_invoked
         self.rejection_reason = rejection_reason
+        self.reconciliation_required = reconciliation_required
         self.approval_id = approval_id
 
     @property
@@ -318,6 +320,7 @@ class RecoveryOrchestrator:
             await self._audit(event_type="TIMEOUT_REPLAY_BLOCKED" if failure.failure_class == "TIMEOUT" else "REPLAY_BLOCKED", correlation_id=correlation_id,
                               detail={"reason": "unconfirmed idempotence"})
             return RecoveryResult(outcome=RecoveryOutcome.TERMINAL_FAILURE, recovery_attempt_id=attempt.id,
+                                  reconciliation_required=True,
                                   rejection_reason="Unknown upstream outcome. Reconcile before retry.")
 
         # Provider input contains structure only, never upstream error values.
@@ -776,6 +779,7 @@ class RecoveryOrchestrator:
                 selected_candidate_id=best.id,
                 upstream_attempt_count=attempt.upstream_attempt_count if sent else 1,
                 llm_invoked=llm_invoked,
+                reconciliation_required=sent,
                 rejection_reason=("Deadline expired before correction dispatch" if not sent else
                                   "Correction deadline expired. Outcome uncertain. Reconcile before retry."
                                   if expired else "Corrected request failed"),
@@ -820,14 +824,15 @@ class RecoveryOrchestrator:
                 llm_invoked=llm_invoked,
             )
         else:
-            # Corrected request also failed
+            # Unconfirmed, invalid and pending receipts supply no learning signal.
+            guidance = evidence.guidance(outcome)
             if outcome in ("business_failure", "http_failure"):
                 await self._record_failed_case(best, cases)
             await self._audit(
                 event_type="RECOVERY_PENDING" if outcome == "pending" else "RECOVERY_FAILURE",
                 correlation_id=correlation_id,
                 candidate_id=best.id,
-                detail={"http_status": upstream_resp.status_code},
+                detail={"http_status": upstream_resp.status_code, "verification": outcome},
             )
             return RecoveryResult(
                 outcome=RecoveryOutcome.PENDING if outcome == "pending" else RecoveryOutcome.FAILURE,
@@ -837,7 +842,8 @@ class RecoveryOrchestrator:
                 selected_candidate_id=best.id,
                 upstream_attempt_count=attempt.upstream_attempt_count,
                 llm_invoked=llm_invoked,
-                rejection_reason="Corrected request unverified: " + outcome,
+                reconciliation_required=guidance is not None,
+                rejection_reason=guidance or "Corrected request unverified: " + outcome,
             )
 
     async def _record_failed_case(self, best, cases):

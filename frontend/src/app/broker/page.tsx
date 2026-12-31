@@ -27,7 +27,7 @@ export default function BrokerConsolePage() {
   const [approval, setApproval] = useState('');
   const [correlation, setCorrelation] = useState('');
   const [executing, setExecuting] = useState(false);
-  const [response, setResponse] = useState<{status:string;http_status?:number;correlation_id:string;attempt_count:number;recovery_id?:string} | null>(null);
+  const [response, setResponse] = useState<{status:string;http_status?:number;correlation_id:string;attempt_count:number;recovery_id?:string;message?:string;reconciliation_required:boolean} | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -96,8 +96,10 @@ export default function BrokerConsolePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Request rejected. Check the request fields.');
       if (data.status === 'approval_required') setApproval(data.approval_id);
-      const {status,http_status,correlation_id,attempt_count,recovery_id}=data;
-      setResponse({status,http_status,correlation_id,attempt_count,recovery_id});
+      const {status,http_status,correlation_id,attempt_count,recovery_id,message}=data;
+      setResponse({status,http_status,correlation_id,attempt_count,recovery_id,
+        reconciliation_required: data.reconciliation_required === true,
+        message: typeof message === "string" ? message : undefined});
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Execution failed');
     } finally {
@@ -254,7 +256,13 @@ export default function BrokerConsolePage() {
                   )}
                 </div>
 
-                <pre style={{ background: '#0f172a', padding: '1rem', borderRadius: '8px', color: '#e2e8f0', overflowX: 'auto', fontSize: '0.85rem' }}>
+                {response.message && <p role="status" style={{overflowWrap:'anywhere'}}>{response.message}</p>}
+                {(response.status === 'accepted' || response.reconciliation_required) &&
+                  <div role="alert" style={{color:'#fde68a',lineHeight:1.6}}>
+                    Do not resubmit this request. Check the upstream record using the correlation ID below.
+                    {' '}<Link href="/operations">Open reconciliation</Link>
+                  </div>}
+                <pre style={{ whiteSpace:'pre-wrap', overflowWrap:'anywhere', background: '#0f172a', padding: '1rem', borderRadius: '8px', color: '#e2e8f0', overflowX: 'auto', fontSize: '0.85rem' }}>
                   Correlation {response.correlation_id} / Attempts {response.attempt_count}
                   {response.recovery_id && <Link href={'/recovery/'+response.recovery_id}> View recovery</Link>}
                   {response.correlation_id && <Link href={'/audit?correlation='+response.correlation_id}> View audit</Link>}

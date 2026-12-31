@@ -6,6 +6,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
+from app.broker import evidence
 from app.failures.fingerprint import digest, safe_field
 from app.models.application import ApiSpecImport
 from app.models.registry import Api, ApiEndpoint, ApiVersion
@@ -81,7 +82,8 @@ class Contract:
             shape = self.definitions.get(key, False)
         return False
 
-    def valid(self, value, shape):
+    def valid(self, value, shape, *, response=False):
+        """Response checks return None when validation cannot be completed."""
         budget = 10000
 
         def check(v, spec, depth=0):
@@ -89,11 +91,17 @@ class Contract:
             budget -= 1
             if depth > 20 or budget < 0:
                 raise ValueError("Schema budget exceeded")
-            spec = self.resolve(spec)
+            spec = evidence.resolve_response(spec, self.definitions) if response else self.resolve(spec)
             if isinstance(spec, bool):
                 return spec
             if v is None and spec.get("nullable"):
+                if response and spec.keys() & {"enum_hashes", "not", "oneOf", "allOf", "anyOf"}:
+                    raise evidence.InsufficientEvidence
                 return True
+            if response and not evidence.constraints(v, spec):
+                return False
+            if not response and "pattern" in spec and isinstance(v, str) and not evidence.matches(v, spec["pattern"]):
+                return False
             kinds = spec.get("type", [])
             if isinstance(kinds, str):
                 kinds = [kinds]
@@ -103,8 +111,12 @@ class Contract:
                 return False
             if "oneOf" in spec and sum(check(v, s, depth+1) for s in spec["oneOf"]) != 1:
                 return False
-            if "anyOf" in spec and not any(check(v, s, depth+1) for s in spec["anyOf"]):
-                return False
+            if "anyOf" in spec:
+                matches = (check(v, s, depth+1) for s in spec["anyOf"])
+                # Check every response alternative so unsupported evidence cannot hide
+                # behind a successful first branch. Preserve lazy request validation.
+                if not any(list(matches) if response else matches):
+                    return False
             if not all(check(v, s, depth+1) for s in spec.get("allOf", [])):
                 return False
             if "not" in spec and check(v, spec["not"], depth+1):
@@ -132,8 +144,8 @@ class Contract:
 
         try:
             return check(value, shape)
-        except (TypeError, ValueError, RecursionError):
-            return False
+        except (TypeError, ValueError, RecursionError, AttributeError, OverflowError):
+            return None if response else False
 
     def body_schema(self):
         request = self.snapshot.get("request", {})
@@ -275,6 +287,23 @@ class Contract:
         if states & {"pending", "accepted", "queued", "processing", "in_progress"}:
             return "pending"
 
+    def _receipt(self, value, shape):
+        """A required key with no meaningful value constraint is not evidence."""
+        spec = self.resolve(shape)
+        if not isinstance(spec, dict) or value is None or value is False:
+            return False
+        if isinstance(value, str) and not value.strip():
+            return False
+        if spec.get("enum_hashes"):
+            return True
+        if isinstance(value, dict):
+            return bool(spec.get("required")) and all(
+                self._receipt(value[k], spec.get("properties", {}).get(k)) for k in spec["required"])
+        if isinstance(value, list):
+            return bool(value) and not spec.get("prefixItems") and all(
+                self._receipt(v, spec.get("items")) for v in value)
+        return bool(spec.get("type") or spec.get("format") or spec.get("pattern"))
+
     def outcome(self, response):
         status, body = response.status_code, response.body
         if not response.is_success or not 200 <= status < 300:
@@ -294,16 +323,30 @@ class Contract:
         if responses and media is None:
             return "unexpected_status"
         shape = (media or {}).get("application/json")
-        if shape is not None and not self.valid(body, shape):
-            return "response_schema_mismatch"
+        if media and shape is None:
+            return "unconfirmed"
+        if shape is not None:
+            checked = self.valid(body, shape, response=True)
+            if checked is None:
+                return "unconfirmed"
+            if not checked:
+                return "response_schema_mismatch"
         if rule:
             return "verified" if rule.matches(body) else "unconfirmed"
-        # A generic 2xx or a permissive object schema cannot prove a correction worked.
-        if isinstance(body, dict) and any(body.get(k) is True for k in ("saved", "success", "ok", "processed")):
-            return "verified"
+        # Do not let a generic success flag bypass an under-specified required receipt.
         spec = self.resolve(shape) if shape else {}
-        if isinstance(spec, dict) and (spec.get("required") or spec.get("enum_hashes")
-                or (spec.get("type") == "array" and spec.get("items"))):
+        if isinstance(spec, dict):
+            if spec.get("enum_hashes") and body is not None:
+                return "verified"
+            if isinstance(body, dict) and spec.get("required"):
+                props = spec.get("properties", {})
+                if not all(self._receipt(body[k], props.get(k)) for k in spec["required"]):
+                    return "unconfirmed"
+                return "verified"
+            if isinstance(body, list) and body and not spec.get("prefixItems") and spec.get("type") == "array":
+                if all(self._receipt(item, spec.get("items")) for item in body):
+                    return "verified"
+        if isinstance(body, dict) and any(body.get(k) is True for k in ("saved", "success", "ok", "processed")):
             return "verified"
         return "unconfirmed"
 

@@ -312,7 +312,8 @@ async def execute_approved(approval_id: uuid.UUID, payload: BrokerExecuteRequest
     return BrokerExecuteResponse(correlation_id=corr, recovery_id=attempt.id, approval_id=approval.id,
         status={"EXECUTED": "recovered", "ACCEPTED": "accepted"}.get(approval.status, "recovery_failed"),
         http_status=result.http_status, response_body=result.response_body if result.is_success else None,
-        attempt_count=result.upstream_attempt_count, llm_invoked=result.llm_invoked)
+        attempt_count=result.upstream_attempt_count, llm_invoked=result.llm_invoked,
+        message=result.rejection_reason, reconciliation_required=result.reconciliation_required)
 
 
 # ── Policy Management (FEAT-032) ──────────────────────────────────────────────

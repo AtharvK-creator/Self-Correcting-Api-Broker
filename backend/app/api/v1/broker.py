@@ -18,7 +18,7 @@ from typing import Any, Literal
 import structlog
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, field_validator
-from app.broker import resilience
+from app.broker import resilience, evidence
 from app.broker.dispatch import reserve
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, text
@@ -81,6 +81,7 @@ class BrokerExecuteResponse(BaseModel):
     attempt_count: int = 1
     llm_invoked: bool = False
     message: str | None = None
+    reconciliation_required: bool = False
 
 
 @router.post(
@@ -182,6 +183,8 @@ async def broker_execute(
                           verification=outcome, latency=upstream_resp.latency_ms)
         return BrokerExecuteResponse(
             correlation_id=correlation_id,
+            message=evidence.guidance(outcome),
+            reconciliation_required=outcome == "pending",
             status="accepted" if outcome == "pending" else "success",
             http_status=upstream_resp.status_code,
             response_body=upstream_resp.body,
@@ -201,6 +204,7 @@ async def broker_execute(
     if expired:
         return BrokerExecuteResponse(
             correlation_id=correlation_id, status="failure", attempt_count=0 if unsent else 1,
+            reconciliation_required=not unsent,
             message="Deadline expired before dispatch" if unsent else
                     "Request deadline expired. Outcome uncertain. Reconcile before retry.")
     # An unverified 2xx may already have committed a side effect.
@@ -213,7 +217,8 @@ async def broker_execute(
             http_status=http_status,
             response_body=upstream_resp.body if upstream_resp else None,
             attempt_count=1,
-            message=("Response verification failed: " + outcome) if unverified else "Recovery disabled by caller",
+            reconciliation_required=unverified and evidence.guidance(outcome) is not None,
+            message=(evidence.guidance(outcome) or "Response verification failed: " + outcome) if unverified else "Recovery disabled by caller",
         )
 
     from app.recovery.orchestrator import RecoveryOrchestrator, RecoveryOutcome
@@ -254,4 +259,5 @@ async def broker_execute(
             attempt_count=recovery_result.upstream_attempt_count,
             llm_invoked=recovery_result.llm_invoked,
             message=recovery_result.rejection_reason,
+            reconciliation_required=recovery_result.reconciliation_required,
         )

@@ -46,11 +46,17 @@ async (page) => {
           { id: 'e', method: 'PUT', path: '/orders/{id}', active: true, versions: ['1'], parameters: [] },
         ],
       },
-      'broker/execute': { status: 'approval_required', approval_id: 'rev', response_body: 'CANARY' },
+      'broker/execute': writes.filter(path => path === 'broker/execute').length > 1
+        ? { status: 'accepted', message: 'Waiting for an upstream receipt.', correlation_id: 'pending-ref',
+            attempt_count: 1, response_body: 'CANARY' }
+        : { status: 'approval_required', approval_id: 'rev', response_body: 'CANARY' },
       approvals: [review],
       'approvals/rev': review,
       'approvals/rev/approve': { status: 'APPROVED' },
-      'approvals/rev/execute': { status: 'recovered' },
+      'approvals/rev/execute': {
+        status: 'recovery_failed', reconciliation_required: true, attempt_count: 2, http_status: 200,
+        message: 'Receipt did not match the contract.', correlation_id: 'uncertain-ref', response_body: 'CANARY',
+      },
       policies: [policy],
       'failure-patterns': [{ id: 'pat', status: 'ACTIVE', path: '/orders' }],
       audit: [{ event_type: 'POLICY_CREATED', id: 'evt', detail: { raw: 'CANARY' } }],
@@ -156,6 +162,21 @@ async (page) => {
   await see('account_id');
   await button('Approve correction');
   await see('Approved.');
+  await link('Broker');
+  await page.getByLabel('Endpoint path').fill('/orders/42');
+  await page.getByPlaceholder('Leave blank for an original request').fill('rev');
+  await button('Send approved correction');
+  await see('Receipt did not match the contract.');
+  await see('uncertain-ref');
+  await see('Do not resubmit');
+  const reconciliation = page.getByRole('link', { name: 'Open reconciliation' });
+  if (await reconciliation.getAttribute('href') !== '/operations') throw Error('wrong reconciliation link');
+  if (!await page.getByRole('button', {name: 'Send approved correction'}).isDisabled()) throw Error('replay');
+  await button('Start a separate request');
+  await button('Execute through broker');
+  await see('Waiting for an upstream receipt.');
+  await see('pending-ref');
+  await see('Do not resubmit');
   await link('Memory');
   await link('sig11');
   await see('Retire case');

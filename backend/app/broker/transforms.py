@@ -121,7 +121,7 @@ def proposal(contract, data):
         if isinstance(schema,dict) and "allOf" in schema:
             schema = object_intersection(contract,schema)
         if (remaining < 0 or len(path) > 6 or not isinstance(schema, dict)
-                or schema.keys() & {"unsupported", "oneOf", "anyOf", "allOf", "not", "$ref", "prefixItems"}):
+                or schema.keys() & {"unsupported", "pattern", "oneOf", "anyOf", "allOf", "not", "$ref", "prefixItems"}):
             raise ValueError("Unsupported schema")
         kind = schema.get("type")
         fmt = schema.get("format")

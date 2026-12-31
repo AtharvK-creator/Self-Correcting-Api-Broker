@@ -43,8 +43,16 @@ def schema(value):
                 out["alias_hashes"] = [digest(s) for s in v]
             else:
                 out["unsupported"] = True
+        elif key == "pattern":
+            from app.broker.evidence import pattern_bounds
+            if pattern_bounds(v) is None:
+                out["unsupported"] = True
+            else:
+                out[key] = v
         elif key == "format":
             out[key] = field(v, 64)
+            if out[key] != v:
+                out["unsupported"] = True
         elif key in ("minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems"):
             require(type(v) in (int, float), "invalid_constraint")
             out[key] = v

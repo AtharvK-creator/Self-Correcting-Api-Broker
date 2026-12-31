@@ -14,6 +14,8 @@ SCAB intercepts failed API requests, evaluates possible repairs against an expli
 
 ## When should a broker try again?
 
+If a receipt is invalid or incomplete, use the correlation ID to [reconcile the upstream outcome](docs/RESPONSE_VERIFICATION.md) before retrying.
+
 A workshop submits `{"picks":"14"}`. The API rejects the quoted count. Can a broker safely turn it into an integer? And if the first request timed out after committing a write, should the broker send anything at all?
 
 SCAB uses the registered API contract, scoped recovery history and explicit safety checks to decide whether one more call is justified. **Two upstream calls maximum, including the original.** An uncertain write can stay pending for reconciliation.

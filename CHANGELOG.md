@@ -4,6 +4,7 @@
 
 - Original SCAB code released under the [MIT License](LICENSE). Third-party components retain their own terms.
 
+- [Response verification](docs/RESPONSE_VERIFICATION.md) checks calendar and pattern constraints before confirming recovery. Uncertain outcomes receive reconciliation guidance and no positive memory credit.
 - Sustained-load generator respects both elapsed time and the rolling quota clock after clock corrections. Production limits are unchanged.
 - Bounded contract repair, scoped recovery memory, verification and operational controls.
 - Next.js console with request timelines, recovery cases, graph inspection and optional synthetic traces.
